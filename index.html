@@ -1001,6 +1001,7 @@ a.guide-btn{text-decoration:none;display:inline-flex;align-items:center}
       <button role="tab" id="tab-team" aria-selected="false">Team</button>
       <button role="tab" id="tab-reach" aria-selected="false" hidden>Reach out <span class="badge" id="reach-badge" hidden></span></button>
       <button role="tab" id="tab-weekly" aria-selected="false">Weekly</button>
+      <button role="tab" id="tab-pay" aria-selected="false">Pay</button>
       <button role="tab" id="tab-contacts" aria-selected="false" hidden>Contacts</button>
       <button role="tab" id="tab-resume" aria-selected="false">Resume</button>
       <button role="tab" id="tab-brief" aria-selected="false">How we work</button>
@@ -1045,6 +1046,7 @@ a.guide-btn{text-decoration:none;display:inline-flex;align-items:center}
 
   <div id="view-team" hidden><div id="team"></div></div>
   <div id="view-weekly" hidden><div id="weekly-view"></div></div>
+  <div id="view-pay" hidden><div id="pay-view"></div></div>
   <div id="view-reach" hidden><div id="reach-view"></div></div>
 
   <div id="view-messages" hidden><div id="messages-view"></div></div>
@@ -1060,6 +1062,7 @@ a.guide-btn{text-decoration:none;display:inline-flex;align-items:center}
 </div>
 <div class="toast" id="toast" hidden></div>
 
+<script src="pay-ui.js"></script>
 <script>
 (function(){
   var ST=[{k:"saved",l:"Saved"},{k:"applied",l:"Applied"},{k:"heard",l:"Heard back"},{k:"interview",l:"Interview"},{k:"offer",l:"Offer"},{k:"rejected",l:"Rejected"},{k:"skipped",l:"Not a fit"}];
@@ -2277,7 +2280,7 @@ a.guide-btn{text-decoration:none;display:inline-flex;align-items:center}
     // teammates: Applications, Inbox, Reach out, Weekly. Their week lives on Applications; resumes open from each job.
     if(S.db&&S.uid&&!S.isOwner&&(S.tab==="team"||(S.tab==="resume"&&!S.editorJob)))S.tab="apps";
     if(S.db&&S.uid){if(S.isOwner&&S.tab==="team")S.tab="weekly";if(S.isOwner&&S.mThread==="__all")S.mThread=null;if(S.isOwner&&S.mView==="people")S.mView="talk"}
-    ["apps","messages","replies","team","weekly","reach","contacts","resume","brief"].forEach(function(t){$("tab-"+t).setAttribute("aria-selected",S.tab===t?"true":"false");$("view-"+t).hidden=S.tab!==t});
+    ["apps","messages","replies","team","weekly","pay","reach","contacts","resume","brief"].forEach(function(t){$("tab-"+t).setAttribute("aria-selected",S.tab===t?"true":"false");$("view-"+t).hidden=S.tab!==t});
     renderMe();renderWelcome();renderPing();renderPosts();renderNotifBtn();renderAlertPop();if(!S.db||!S.uid)return;
     $("tab-team").textContent="My week";$("tab-team").hidden=true;$("tab-resume").hidden=!S.isOwner;$("tab-reach").hidden=false;$("tab-brief").hidden=true;$("tab-contacts").hidden=true;
     if(S.isOwner){var rd=reachRows().filter(function(r){return r.due}).length,rb=$("reach-badge");rb.hidden=!rd;rb.textContent=String(rd)}if(S.tab==="contacts"){S.tab="messages";S.mThread=S.isOwner?"__all":S.uid}
@@ -2288,6 +2291,7 @@ a.guide-btn{text-decoration:none;display:inline-flex;align-items:center}
     if(S.tab==="replies"){renderReplyAdd();renderReplies()}
     if(S.tab==="team")renderTeam();
     if(S.tab==="weekly")renderWeekly();
+    if(S.tab==="pay"){if(!S.payUI||S.payUI.uid!==S.uid){$("pay-view").textContent="";S.payUI=window.PayUI.mount($("pay-view"),{api:api,base:"/api/pay",toast:toast});S.payUI.uid=S.uid}else if(!S.payShown)S.payUI.reload();S.payShown=true}else S.payShown=false;
     if(S.tab==="reach")renderReach();
     if(S.tab==="brief")renderBrief();
     if(S.tab==="contacts")renderContacts();
@@ -3338,7 +3342,7 @@ a.guide-btn{text-decoration:none;display:inline-flex;align-items:center}
   $("guide-btn").onclick=function(){S.tab="brief";render();window.scrollTo(0,0)};
   $("posts-btn").onclick=function(){showPostList()};
   $("notif-btn").onclick=function(){showNotifs()};
-  ["apps","messages","replies","team","weekly","reach","contacts","resume","brief"].forEach(function(t){$("tab-"+t).onclick=function(){if(t==="resume"){S.editorJob=null}S.resumeShown=false;S.tab=t;try{localStorage.setItem("ay-tab",t)}catch(e){}render()}});
+  ["apps","messages","replies","team","weekly","pay","reach","contacts","resume","brief"].forEach(function(t){$("tab-"+t).onclick=function(){if(t==="resume"){S.editorJob=null}S.resumeShown=false;S.tab=t;try{localStorage.setItem("ay-tab",t)}catch(e){}render()}});
   // theme toggle: system -> light -> dark
   function themeNow(){return document.documentElement.getAttribute("data-theme")==="dark"?"dark":"light"}
   function paintTheme(){var t=themeNow();$("theme-btn").textContent=t==="dark"?"Dark":"Light";$("theme-btn").title=(t==="dark"?"Dark mode":"Light mode")+". Click to switch."}
@@ -3355,7 +3359,7 @@ a.guide-btn{text-decoration:none;display:inline-flex;align-items:center}
   var qt;$("search").addEventListener("input",function(e){clearTimeout(qt);var v=e.target.value;qt=setTimeout(function(){S.q=v;renderRows()},120)});
   // back from Google sign-in
   try{var gq=new URLSearchParams(location.search).get("gmail");if(gq){history.replaceState(null,"",location.pathname);S.gmailAt=0;setTimeout(function(){toast(gq==="connected"?"Gmail connected. Scheduled sending is on.":gq==="cancelled"?"Gmail wasn't connected.":"Gmail didn't connect. Try again.")},800);if(gq==="connected"){localStorage.setItem("ay-tab","reach");S.rcTab="em"}}}catch(e){}
-  try{var sv=localStorage.getItem("ay-tab");if(["apps","messages","team","weekly","reach","contacts","resume"].indexOf(sv)>=0)S.tab=sv}catch(e){}
+  try{var sv=localStorage.getItem("ay-tab");if(["apps","messages","team","weekly","pay","reach","contacts","resume"].indexOf(sv)>=0)S.tab=sv}catch(e){}
   render();
 
   // boot
