@@ -118,6 +118,7 @@ a.btn{text-decoration:none;color:inherit}
 </head>
 <body>
 <div class="wrap" id="app"></div>
+<script src="pay-ui.js"></script>
 <script>
 (function(){
 var API="https://team-board-api.iezuri22.workers.dev",PAGE=location.origin+location.pathname;
@@ -172,10 +173,11 @@ function resumeDoc(md){return "<!doctype html><html><head><meta charset='utf-8'>
 function coverDoc(text){return "<!doctype html><html><head><meta charset='utf-8'><style>"+COVER_CSS+"body{margin:0;padding:.8in .95in}</style></head><body>"+coverInner(text)+"</body></html>"}
 
 // ---------- screens ----------
+function payView(){var box=el("div");window.PayUI.mount(box,{api:api,base:"/api/r/pay",toast:toast});return box}
 function render(){var A=$("app");A.textContent="";
   if(!read("ay-r-token")||!S.data){A.appendChild(welcome());var o=ownerPanel();if(o)A.appendChild(o);return}
   var d=S.data,own=isOwn(),full=isFull();
-  var T=!full?[["jobs","Jobs"],["resume","My resume"],["settings","Settings"],["ask","Ask Claude"]]:own?[["jobs","Jobs"],["reach","Reach out"],["inbox","Inbox"],["team","Team"],["resume","My resume"],["settings","Settings"],["ask","Ask Claude"]]:[["jobs","Jobs"],["reach","Reach out"],["inbox","Inbox"],["settings","Settings"]];
+  var T=!full?[["jobs","Jobs"],["resume","My resume"],["settings","Settings"],["ask","Ask Claude"]]:own?[["jobs","Jobs"],["reach","Reach out"],["inbox","Inbox"],["team","Team"],["pay","Pay"],["resume","My resume"],["settings","Settings"],["ask","Ask Claude"]]:[["jobs","Jobs"],["reach","Reach out"],["inbox","Inbox"],["pay","Pay"],["settings","Settings"]];
   if(!T.some(function(t){return t[0]===S.tab}))S.tab="jobs";
   A.appendChild(el("div",{class:"top"},[el("div",{class:"brand","aria-label":"Apply Yourself"},["Apply Y",el("img",{src:"mark.svg",alt:"o"}),"urself",el("small",{text:!full?"Resume":own?"":d.ws.name+"'s team"})]),
     el("nav",{class:"tabs"},T.map(function(t){return el("button",{class:"tab"+(S.tab===t[0]?" on":""),text:t[1],onclick:function(){S.tab=t[0];S.open=null;render();window.scrollTo(0,0)}})})),el("span",{class:"sp"}),full?bell():null,
@@ -186,7 +188,7 @@ function render(){var A=$("app");A.textContent="";
   var need=[[d.ws.hasKey,"Add your Claude API key","settings"],[(d.settings.resume||"").length>300,"Add your resume","resume"],[!!(d.settings.requirements||{}).saved,"Set your job requirements","settings"]];
   if(full)need.push([!!d.gmail,"Connect Gmail","settings"],[!!(d.settings.pitch||"").trim(),"Write your pitch","settings"]);
   if(own&&need.some(function(n){return !n[0]}))A.appendChild(el("div",{class:"check"},need.map(function(n){return el("button",{class:"step"+(n[0]?" done":""),onclick:function(){S.tab=n[2];S.open=null;render()}},[el("span",{class:"d",text:n[0]?"✓":""}),n[1]])})));
-  A.appendChild(S.tab==="jobs"?(S.open?jobView():jobsView()):S.tab==="reach"?reachView():S.tab==="inbox"?inboxView():S.tab==="team"?teamView():S.tab==="resume"?resumeView():S.tab==="settings"?(own?settingsView():staffSettings()):askView());
+  A.appendChild(S.tab==="jobs"?(S.open?jobView():jobsView()):S.tab==="reach"?reachView():S.tab==="inbox"?inboxView():S.tab==="team"?teamView():S.tab==="pay"?payView():S.tab==="resume"?resumeView():S.tab==="settings"?(own?settingsView():staffSettings()):askView());
   var o=ownerPanel();if(o)A.appendChild(o)}
 
 function welcome(){var box=el("div",{class:"welcome"});
