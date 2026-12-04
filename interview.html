@@ -115,6 +115,17 @@ audio { margin-top: 12px; height: 36px; max-width: 100%; }
 .tl .link { color: var(--ink); text-decoration: none; font-weight: 500; }
 .jobsel { appearance: none; -webkit-appearance: none; border: 0; background: none; padding: 0; font: 600 15px var(--sans); color: var(--ink); cursor: pointer; max-width: min(56vw, 560px); text-overflow: ellipsis; }
 .jobsel:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.jp { position: relative; display: inline-block; min-width: 0; }
+.jobsel { white-space: nowrap; overflow: hidden; display: inline-flex; gap: 6px; align-items: baseline; }
+.jpcar { color: var(--muted); font-size: 12px; }
+.jppanel { position: absolute; left: 0; top: calc(100% + 10px); z-index: 30; width: min(560px, 90vw); max-height: min(70vh, 620px); overflow: auto; background: var(--field); border: 1px solid var(--rule); border-radius: 10px; box-shadow: 0 12px 40px rgba(0,0,0,.14); padding: 10px; }
+.jppanel input { width: 100%; font: 16px var(--sans); color: var(--ink); background: var(--bg); border: 1px solid var(--rule); border-radius: 8px; padding: 10px 12px; margin-bottom: 6px; }
+.jpg { font-size: 13px; font-weight: 600; color: var(--muted); padding: 12px 10px 4px; }
+.jpi { display: block; width: 100%; text-align: left; border: 0; background: none; color: var(--ink); font: 16px/1.35 var(--sans); padding: 9px 10px; border-radius: 7px; cursor: pointer; }
+.jpi b { font-weight: 600; } .jpi span { color: var(--muted); }
+.jpi:hover, .jpi.hl { background: var(--bg); } .jpi.on b::after { content: "  \2713"; color: var(--accent); }
+.jpmore { border: 0; background: none; color: var(--muted); font: 15px var(--sans); text-decoration: underline; padding: 8px 10px; cursor: pointer; }
+.jpnone { color: var(--muted); font-size: 15px; padding: 8px 10px; margin: 0; }
 .prepnote { color: var(--muted); font-size: 16px; margin: 6px 0 18px; }
 .three { margin: 0 0 8px; padding-left: 24px; font-size: 19px; line-height: 1.55; max-width: 80ch; }
 .three li { margin: 6px 0; }
@@ -228,7 +239,7 @@ h2.eh { font: 600 22px/1.3 var(--sans); margin: 38px 0 10px; }
 </head>
 <body>
 <div class="wrap">
-  <div class="top"><span class="tl"><a class="link" href="index.html">&larr; Apply Yourself</a><select id="jobPick" class="jobsel" aria-label="Job you're prepping for"><option value="">Careforth · Business Systems Analyst II</option></select></span><span class="nav"><button class="link navb" id="navMock" type="button">Mock interview</button><button class="link navb" id="navStudy" type="button">Study guide</button><button class="link navb" id="navProg" type="button">Progress</button><button class="link" id="theme" type="button">Dark mode</button></span></div>
+  <div class="top"><span class="tl"><a class="link" href="index.html">&larr; Apply Yourself</a><span class="jp"><button id="jobBtn" class="jobsel" type="button" aria-haspopup="listbox" aria-expanded="false"><span id="jobLab">Careforth · Business Systems Analyst II</span> <span class="jpcar" aria-hidden="true">&#9662;</span></button><div id="jobPanel" class="jppanel" hidden><input id="jobQ" type="search" placeholder="Search company or role" aria-label="Search your jobs" autocomplete="off"><div id="jobList" role="listbox" aria-label="Jobs"></div></div></span></span><span class="nav"><button class="link navb" id="navMock" type="button">Mock interview</button><button class="link navb" id="navStudy" type="button">Study guide</button><button class="link navb" id="navProg" type="button">Progress</button><button class="link" id="theme" type="button">Dark mode</button></span></div>
 
   <section id="setup">
     <h1>Mock interview</h1>
@@ -860,14 +871,41 @@ function loadJobs(){
   fetch(API + "/api/state", { headers: { "Authorization": "Bearer " + tok() } }).then(function(r){ return r.json(); }).then(function(d){
     var rank = { interview: 0, heard: 1, applied: 2 };
     JOBS = (d.jobs || []).filter(function(j){ return j.status in rank; }).sort(function(a, b){ return (rank[a.status] - rank[b.status]) || String(b.appliedAt || b.addedAt || "").localeCompare(String(a.appliedAt || a.addedAt || "")); });
-    var sel = $("jobPick"); sel.textContent = "";
-    JOBS.forEach(function(j){ sel.append(el("option", { value: j.id, text: j.company + " · " + j.role + (j.status === "interview" ? "  (interviewing)" : j.status === "heard" ? "  (heard back)" : "") })); });
     var keep = ""; try { keep = localStorage.getItem("tb-prep-job") || ""; } catch (e) {}
     var pick = JOBS.find(function(j){ return j.id === keep; }) || JOBS[0];
-    if (pick) { sel.value = pick.id; selectJob(pick.id); }
+    if (pick) { $("jobLab").textContent = pick.company + " · " + pick.role; selectJob(pick.id); }
   }).catch(function(){});
 }
-$("jobPick").onchange = function(){ try { localStorage.setItem("tb-prep-job", this.value); } catch (e) {} selectJob(this.value); };
+// job picker: the ones moving forward first, applied folded away, and a search across all of them
+var JP_ALL = false, JP_HL = 0;
+function pickJob(id){ var j = JOBS.find(function(x){ return x.id === id; }); if (!j) return; try { localStorage.setItem("tb-prep-job", id); } catch (e) {} $("jobLab").textContent = j.company + " · " + j.role; closeJobs(); selectJob(id); }
+function jobRows(){ return Array.prototype.slice.call($("jobList").querySelectorAll(".jpi")); }
+function hlJob(i){ var r = jobRows(); if (!r.length) return; JP_HL = Math.max(0, Math.min(r.length - 1, i)); r.forEach(function(b, k){ b.classList.toggle("hl", k === JP_HL); }); r[JP_HL].scrollIntoView({ block: "nearest" }); }
+function renderJobList(){
+  var q = $("jobQ").value.trim().toLowerCase(), list = $("jobList"), any = false; list.textContent = "";
+  [["interview", "Interviewing"], ["heard", "Heard back"], ["applied", "Applied"]].forEach(function(g){
+    var js = JOBS.filter(function(j){ return j.status === g[0] && (!q || (j.company + " " + j.role).toLowerCase().indexOf(q) >= 0); });
+    if (!js.length) return;
+    var open = q || g[0] !== "applied" || JP_ALL;
+    list.append(el("div", { class: "jpg", text: g[1] + " (" + js.length + ")" }));
+    if (open) js.forEach(function(j){ var b = el("button", { class: "jpi" + (j.id === CUR.id ? " on" : ""), type: "button", role: "option", "aria-selected": String(j.id === CUR.id) }, [el("b", { text: j.company }), el("span", { text: " · " + j.role })]); b.onclick = function(){ pickJob(j.id); }; list.append(b); });
+    else { var m = el("button", { class: "jpmore", type: "button", text: "Show " + js.length + " applied" }); m.onclick = function(){ JP_ALL = true; renderJobList(); $("jobQ").focus(); }; list.append(m); }
+    any = true;
+  });
+  if (!any) list.append(el("p", { class: "jpnone", text: JOBS.length ? "No jobs match." : "Sign in to your board to see your jobs." }));
+  if (q) hlJob(0); else JP_HL = -1;
+}
+function openJobs(){ $("jobPanel").hidden = false; $("jobBtn").setAttribute("aria-expanded", "true"); $("jobQ").value = ""; JP_ALL = false; renderJobList(); $("jobQ").focus(); }
+function closeJobs(){ $("jobPanel").hidden = true; $("jobBtn").setAttribute("aria-expanded", "false"); }
+$("jobBtn").onclick = function(){ if ($("jobPanel").hidden) openJobs(); else closeJobs(); };
+$("jobQ").oninput = renderJobList;
+$("jobQ").onkeydown = function(e){
+  if (e.key === "ArrowDown") { e.preventDefault(); hlJob(JP_HL + 1); }
+  else if (e.key === "ArrowUp") { e.preventDefault(); hlJob(JP_HL - 1); }
+  else if (e.key === "Enter") { var r = jobRows(); if (r[Math.max(0, JP_HL)]) { e.preventDefault(); r[Math.max(0, JP_HL)].click(); } }
+  else if (e.key === "Escape") { closeJobs(); $("jobBtn").focus(); }
+};
+document.addEventListener("click", function(e){ if (!$("jobPanel").hidden && !e.target.closest(".jp")) closeJobs(); });
 function ansFor(id){
   var a = STUDY.answers[id] || {};
   if (CUR.careforth || /^[gu]/.test(id)) return a;
