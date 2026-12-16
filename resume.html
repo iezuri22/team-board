@@ -45,6 +45,8 @@ textarea.mono{font:14px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace}
 .hint{font-size:14px;color:var(--muted);margin:6px 0 0}
 .err{color:var(--red);font-size:15px;min-height:20px;margin:10px 0 0}
 .pill{display:inline-block;font-size:12.5px;font-weight:700;padding:2px 9px;border-radius:999px;letter-spacing:.02em;text-transform:uppercase}
+.trap{border:1px solid rgba(168,98,7,.3);background:rgba(168,98,7,.06);border-radius:10px;padding:14px 16px;margin:18px 0}.trap b{display:block;color:var(--amber);font-size:15.5px;margin-bottom:4px}.trap p{margin:0 0 8px;font-size:15px;color:var(--fg)}.trap q{display:block;font-size:14.5px;color:var(--muted);border-left:3px solid rgba(168,98,7,.35);padding:2px 0 2px 10px;margin:6px 0;quotes:none}
+.pill.trap{background:rgba(168,98,7,.1);color:var(--amber);margin-left:6px;padding:2px 9px;border:0;border-radius:999px}
 .pill.apply{background:var(--green-wash);color:var(--green)}.pill.maybe{background:rgba(168,98,7,.1);color:var(--amber)}.pill.skip{background:var(--red-wash);color:var(--red)}
 .list{border-top:1px solid var(--line)}
 .item{display:grid;grid-template-columns:1fr auto auto;gap:14px;align-items:center;padding:13px 2px;border-bottom:1px solid var(--line);cursor:pointer}
@@ -219,7 +221,7 @@ function jobsView(){var d=S.data,box=el("div");
   var list=el("div",{class:"list"});
   d.jobs.forEach(function(j){list.appendChild(el("div",{class:"item",onclick:function(){S.open=j.id;S.job=null;render();window.scrollTo(0,0)}},[
     el("div",{},[el("b",{text:j.company}),el("span",{class:"s",text:j.role+(j.status&&j.status!=="saved"?" · "+j.status:"")+(isFull()&&j.people?" · "+j.people+" people":"")+(isFull()&&j.addedByName&&j.addedByName!==S.data.me.name?" · added by "+j.addedByName.split(" ")[0]:"")})]),
-    el("div",{class:"num",text:j.ats!=null?"ATS "+j.ats:j.fit?"Fit "+j.fit.score:""}),j.fit?el("span",{class:"pill "+j.fit.verdict,text:j.fit.verdict}):el("span")]))});
+    el("div",{class:"num",text:j.ats!=null?"ATS "+j.ats:j.fit?"Fit "+j.fit.score:""}),el("span",{},[j.fit?el("span",{class:"pill "+j.fit.verdict,text:j.fit.verdict}):null,j.traps?el("span",{class:"pill trap",title:"Has instructions aimed at AI or applicants",text:"Check"}):null])]))});
   box.appendChild(list);return box}
 
 function jobView(){var box=el("div"),j=S.job&&S.job.id===S.open?S.job:null;
@@ -232,6 +234,11 @@ function jobView(){var box=el("div"),j=S.job&&S.job.id===S.open?S.job:null;
   box.appendChild(el("h2",{},["Fit",el("span",{class:"pill "+(f.verdict||"skip"),text:f.verdict||"?"}),el("span",{class:"hsub",text:f.summary||""})]));
   box.appendChild(el("div",{class:"big"},[el("span",{class:"n",text:String(f.score||0)}),el("span",{class:"of",text:"ATS match your resume can reach once it's tailored. It's "+(f.current||0)+" as it is today."})]));
   box.appendChild(el("ul",{class:"gates"},(f.gates||[]).map(function(g){return el("li",{},[el("span",{class:g.pass?"ok":"no",text:g.pass?"✓":"✗"}),el("span",{text:g.label}),el("span",{class:"why",text:g.why})])})));
+  var tr=j.traps||[],trAi=tr.filter(function(x){return x.kind==="ai"}),trAsk=tr.filter(function(x){return x.kind!=="ai"});
+  if(trAi.length)box.appendChild(el("div",{class:"trap"},[el("b",{text:"This posting has instructions aimed at AI"}),
+    el("p",{text:"Some employers hide lines like these to catch applications nobody read. Apply Yourself never follows them, so they stay out of your resume and cover letter. Read both before you send."})].concat(trAi.map(function(x){return el("q",{text:x.text})}))));
+  if(trAsk.length)box.appendChild(el("div",{class:"trap"},[el("b",{text:"This posting asks applicants for something specific"}),
+    el("p",{text:"Apply Yourself leaves this out of what it writes. If it applies to you, add it yourself."})].concat(trAsk.map(function(x){return el("q",{text:x.text})}))));
   if((f.missing||[]).length)box.appendChild(el("div",{},[el("p",{class:"note",text:"Required skills your resume doesn't show yet:"}),el("div",{class:"chips"},f.missing.map(function(t){return el("span",{class:"chip miss",text:t})}))]));
   box.appendChild(el("div",{class:"acts"},[el("button",{class:"btn sm",text:"Check again",onclick:function(e){var done=busy(e.currentTarget,"Checking");api("POST","/api/r/jobs/"+j.id+"/refit").then(function(x){S.job=x;done();render()},function(er){done();fail(er)})}}),
     !isOwn()?null:el("button",{class:"btn sm",text:"Delete job",onclick:function(){if(!confirm("Delete this job?"))return;api("DELETE","/api/r/jobs/"+j.id).then(function(){S.open=null;load()},fail)}})]));
@@ -258,6 +265,7 @@ function jobView(){var box=el("div"),j=S.job&&S.job.id===S.open?S.job:null;
     box.appendChild(el("p",{class:"lede",text:"Fills in your cover letter template for this job. Change the template in Settings."}));box.appendChild(el("div",{class:"acts"},[cb]))}
   else{var ct=el("textarea",{class:"in",style:"min-height:360px"});ct.value=cv.text;
     if((cv.changes||[]).length)box.appendChild(el("p",{class:"note",text:cv.changes.join(" ")}));
+    if(tr.length)box.appendChild(el("p",{class:"note",style:"color:var(--amber)",text:"This posting has a check for AI-written letters (see the note at the top). Read this letter once before you send it."}));
     box.appendChild(ct);
     box.appendChild(el("div",{class:"acts"},[el("button",{class:"btn go",text:"Download PDF",onclick:function(){printCover(ct.value,j.company)}}),el("button",{class:"btn",text:"Save edits",onclick:function(){save({cover:ct.value}).then(function(){toast("Saved")},fail)}}),
       el("button",{class:"btn sm",text:"Write again",onclick:function(e){if(!confirm("Write a new letter? Your edits will be replaced."))return;var done=busy(e.currentTarget,"Writing");api("POST","/api/r/jobs/"+j.id+"/cover").then(function(x){S.job=x;done();render()},function(er){done();fail(er)})}})]))}
