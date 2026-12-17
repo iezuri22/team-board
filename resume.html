@@ -47,6 +47,8 @@ textarea.mono{font:14px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace}
 .pill{display:inline-block;font-size:12.5px;font-weight:700;padding:2px 9px;border-radius:999px;letter-spacing:.02em;text-transform:uppercase}
 .trap{border:1px solid rgba(168,98,7,.3);background:rgba(168,98,7,.06);border-radius:10px;padding:14px 16px;margin:18px 0}.trap b{display:block;color:var(--amber);font-size:15.5px;margin-bottom:4px}.trap p{margin:0 0 8px;font-size:15px;color:var(--fg)}.trap q{display:block;font-size:14.5px;color:var(--muted);border-left:3px solid rgba(168,98,7,.35);padding:2px 0 2px 10px;margin:6px 0;quotes:none}
 .pill.trap{background:rgba(168,98,7,.1);color:var(--amber);margin-left:6px;padding:2px 9px;border:0;border-radius:999px}
+.credit{display:flex;gap:28px;flex-wrap:wrap;align-items:flex-end;margin:12px 0 6px}.credit .n{font-size:34px;font-weight:800;letter-spacing:-.02em;line-height:1}.credit .n.low{color:var(--red)}.credit small{display:block;font-size:13.5px;color:var(--muted);margin-top:4px}.cbar{height:8px;background:var(--soft);border-radius:99px;overflow:hidden;margin:8px 0 4px}.cbar i{display:block;height:100%;background:var(--green)}.cbar i.low{background:var(--red)}.crow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px}.crow .in{width:190px}.ctab{width:100%;border-collapse:collapse;font-size:15px;margin-top:8px}.ctab td{padding:6px 0;border-bottom:1px solid var(--line)}.ctab td+td{text-align:right;color:var(--muted)}
+.banner.warn{border-left-color:var(--amber);background:rgba(168,98,7,.06)}
 .pill.apply{background:var(--green-wash);color:var(--green)}.pill.maybe{background:rgba(168,98,7,.1);color:var(--amber)}.pill.skip{background:var(--red-wash);color:var(--red)}
 .list{border-top:1px solid var(--line)}
 .item{display:grid;grid-template-columns:1fr auto auto;gap:14px;align-items:center;padding:13px 2px;border-bottom:1px solid var(--line);cursor:pointer}
@@ -178,7 +180,7 @@ function coverDoc(text){return "<!doctype html><html><head><meta charset='utf-8'
 function payView(){var box=el("div");window.PayUI.mount(box,{api:api,base:"/api/r/pay",toast:toast});return box}
 function render(){var A=$("app");A.textContent="";
   if(!read("ay-r-token")||!S.data){A.appendChild(welcome());var o=ownerPanel();if(o)A.appendChild(o);return}
-  var d=S.data,own=isOwn(),full=isFull();
+  var d=S.data,own=isOwn(),full=isFull(),cr=d.credit||{};
   var T=!full?[["jobs","Jobs"],["resume","My resume"],["settings","Settings"],["ask","Ask Claude"]]:own?[["jobs","Jobs"],["reach","Reach out"],["inbox","Inbox"],["team","Team"],["pay","Pay"],["resume","My resume"],["settings","Settings"],["ask","Ask Claude"]]:[["jobs","Jobs"],["reach","Reach out"],["inbox","Inbox"],["pay","Pay"],["settings","Settings"]];
   if(!T.some(function(t){return t[0]===S.tab}))S.tab="jobs";
   A.appendChild(el("div",{class:"top"},[el("div",{class:"brand","aria-label":"Apply Yourself"},["Apply Y",el("img",{src:"mark.svg",alt:"o"}),"urself",el("small",{text:!full?"Resume":own?"":d.ws.name+"'s team"})]),
@@ -186,8 +188,10 @@ function render(){var A=$("app");A.textContent="";
     el("span",{class:"who"},["Signed in as ",el("b",{text:d.me.name})," ",el("button",{class:"linkish",text:"Sign out",onclick:function(){store("ay-r-token",null);S.data=null;S.team=null;S.mail=null;render()}})])]));
   if(full&&S.notifOpen)A.appendChild(notifPanel());
   var tn=d.settings.teamNote;if(!own&&tn&&read("ay-tn")!==tn.at)A.appendChild(el("div",{class:"banner"},[el("b",{text:"From "+d.ws.name.split(" ")[0]+": "}),tn.text,el("div",{class:"acts"},[el("button",{class:"btn sm",text:"Got it",onclick:function(){store("ay-tn",tn.at);render()}})])]));
+  if(cr.out)A.appendChild(el("div",{class:"banner bad"},own?["Your Anthropic credit ran out, so the AI features are stopped. ",el("a",{href:"https://console.anthropic.com/settings/billing",target:"_blank",rel:"noopener",text:"Add credit at Anthropic"}),", then enter the amount in ",el("button",{class:"linkish",text:"Settings",onclick:function(){S.tab="settings";S.open=null;render()}}),"."]:["The AI features are stopped because "+d.ws.name.split(" ")[0]+"'s Anthropic credit ran out. Let them know."]));
+  else if(cr.low)A.appendChild(el("div",{class:"banner warn"},own?["Your Anthropic credit is running low: about $"+(cr.left||0).toFixed(2)+" left. ",el("a",{href:"https://console.anthropic.com/settings/billing",target:"_blank",rel:"noopener",text:"Add credit"}),", then enter the amount in ",el("button",{class:"linkish",text:"Settings",onclick:function(){S.tab="settings";S.open=null;render()}}),"."]:[d.ws.name.split(" ")[0]+"'s Anthropic credit is running low, so the AI features may stop soon. Let them know."]));
   if(own&&full&&d.gmail&&d.gmail.broken)A.appendChild(el("div",{class:"banner bad"},["Google signed Apply Yourself out of "+d.gmail.email+". Scheduled emails are paused and the inbox isn't being read. ",el("button",{class:"linkish",text:"Reconnect Gmail",onclick:gmailConnect})]));
-  var need=[[d.ws.hasKey,"Add your Claude API key","settings"],[(d.settings.resume||"").length>300,"Add your resume","resume"],[!!(d.settings.requirements||{}).saved,"Set your job requirements","settings"]];
+  var need=[[d.ws.hasKey,"Add your Claude API key","settings"],[!!(cr.loads&&cr.loads.length),"Enter the credit you put in Anthropic","settings"],[(d.settings.resume||"").length>300,"Add your resume","resume"],[!!(d.settings.requirements||{}).saved,"Set your job requirements","settings"]];
   if(full)need.push([!!d.gmail,"Connect Gmail","settings"],[!!(d.settings.pitch||"").trim(),"Write your pitch","settings"]);
   if(own&&need.some(function(n){return !n[0]}))A.appendChild(el("div",{class:"check"},need.map(function(n){return el("button",{class:"step"+(n[0]?" done":""),onclick:function(){S.tab=n[2];S.open=null;render()}},[el("span",{class:"d",text:n[0]?"✓":""}),n[1]])})));
   A.appendChild(S.tab==="jobs"?(S.open?jobView():jobsView()):S.tab==="reach"?reachView():S.tab==="inbox"?inboxView():S.tab==="team"?teamView():S.tab==="pay"?payView():S.tab==="resume"?resumeView():S.tab==="settings"?(own?settingsView():staffSettings()):askView());
@@ -287,6 +291,32 @@ function resumeView(){var d=S.data,box=el("div"),md=d.settings.resume||"";
   box.appendChild(el("details",{},[el("summary",{text:"How the editor format works"}),el("p",{class:"note",html:"<b># Name</b> on the first line, your contact line under it, then a <b>**bold headline**</b>. Sections start with <b>## </b>, companies with <b>### </b>, job titles look like <b>**Title** - (Jan 2022 - Present)</b>, and bullets start with <b>- </b>. Skills are lines like <b>**Tools:** Excel, SQL</b>."})]));
   return box}
 
+var TAGS={"r-fit":"Job checks","ats-req":"Job checks","r-tailor":"Tailored resumes","r-cover":"Cover letters","r-personalize":"Personalized messages","r-assist":"Ask Claude","r-import":"Resume import"};
+function creditSettings(box){var c=S.data.credit||{},has=c.loads&&c.loads.length,m=function(v){return "$"+Number(v||0).toFixed(2)};
+  var put=function(b,msg){return api("PUT","/api/r/credit",b).then(function(x){S.data.credit=x.credit;toast(msg);render()},fail)};
+  box.appendChild(el("h2",{},["Anthropic credit",el("span",{class:"hsub",text:has?"About "+m(c.left)+" left":"Not entered yet"})]));
+  if(!has){
+    box.appendChild(el("p",{class:"hint",html:"How much money did you put in your Anthropic account? Apply Yourself subtracts what it spends on your key, so you can see about how much is left and get a warning before it runs out. Check or add credit at <a href='https://console.anthropic.com/settings/billing' target='_blank' rel='noopener'>console.anthropic.com</a> under Billing."}));
+    var a0=el("input",{class:"in",type:"number",min:"1",step:"1",placeholder:"Amount, like 20",inputmode:"decimal"});
+    box.appendChild(el("div",{class:"crow"},[el("span",{text:"$"}),a0,el("button",{class:"btn go",text:"Save",onclick:function(){if(!(Number(a0.value)>0))return toast("Enter the dollar amount, like 20");put({set:Number(a0.value)},"Saved")}})]));
+    return}
+  var pct=c.loaded>0?Math.max(0,Math.min(100,100*c.left/c.loaded)):0;
+  box.appendChild(el("div",{class:"credit"},[
+    el("div",{},[el("span",{class:"n"+(c.low?" low":""),text:m(c.left)}),el("small",{text:"about this much left"})]),
+    el("div",{},[el("span",{class:"n",style:"font-size:22px",text:m(c.spent)}),el("small",{text:"spent through Apply Yourself since "+new Date(c.since+"T12:00:00").toLocaleDateString(undefined,{month:"short",day:"numeric"})})]),
+    el("div",{},[el("span",{class:"n",style:"font-size:22px",text:m(c.loaded)}),el("small",{text:"you put in"})]),
+    el("div",{},[el("span",{class:"n",style:"font-size:22px",text:m(c.today)}),el("small",{text:"spent today"})])]));
+  box.appendChild(el("div",{class:"cbar"},[el("i",{class:c.low?"low":"",style:"width:"+pct+"%"})]));
+  box.appendChild(el("p",{class:"hint",html:"This counts only what Apply Yourself spends with your key, so treat it as an estimate. Your real balance is at <a href='https://console.anthropic.com/settings/billing' target='_blank' rel='noopener'>console.anthropic.com</a> under Billing. To be safe, set a monthly spend limit there too."}));
+  var a1=el("input",{class:"in",type:"number",min:"1",step:"1",placeholder:"Amount added"}),w=el("input",{class:"in",type:"number",min:"0",step:"1",value:String(c.warnAt)});
+  box.appendChild(el("div",{class:"crow"},[el("span",{text:"Added more credit? $"}),a1,el("button",{class:"btn",text:"Add",onclick:function(){if(!(Number(a1.value)>0))return toast("Enter the dollar amount you added");put({add:Number(a1.value)},"Added")}})]));
+  box.appendChild(el("div",{class:"crow"},[el("span",{text:"Warn me when it's below $"}),w,el("button",{class:"btn",text:"Save",onclick:function(){put({warnAt:Number(w.value)||0},"Saved")}})]));
+  box.appendChild(el("div",{class:"crow"},[el("button",{class:"linkish",text:"Start over with my current balance",onclick:function(){var v=prompt("What does Anthropic show as your balance right now? Enter dollars, like 14.50");if(v==null)return;if(!(Number(v)>=0))return toast("Enter a number, like 14.50");put({set:Number(v)},"Saved")}}),
+    c.loads.length?el("button",{class:"linkish",text:"Undo the last amount ("+m(c.loads[c.loads.length-1].usd)+")",onclick:function(){if(confirm("Remove the last amount you entered?"))put({undo:true},"Removed")}}):null]));
+  var bt=(c.month&&c.month.byTag)||[],agg={};bt.forEach(function(x){var k=TAGS[x.tag]||"Other";agg[k]=agg[k]||{usd:0,calls:0};agg[k].usd+=x.usd;agg[k].calls+=x.calls});
+  var rows=Object.keys(agg).sort(function(a,b){return agg[b].usd-agg[a].usd});
+  if(rows.length)box.appendChild(el("details",{},[el("summary",{text:"This month: "+m(c.month.total)+" across "+rows.length+(rows.length===1?" kind":" kinds")+" of AI work"}),
+    el("table",{class:"ctab"},rows.map(function(k){return el("tr",{},[el("td",{text:k}),el("td",{text:agg[k].calls+(agg[k].calls===1?" time, ":" times, ")+m(agg[k].usd)})])}))]))}
 function settingsView(){var d=S.data,s=d.settings,box=el("div"),p=s.profile||{},r=s.requirements||{};
   box.appendChild(el("h1",{text:"Settings"}));
   // key
@@ -295,6 +325,7 @@ function settingsView(){var d=S.data,s=d.settings,box=el("div"),p=s.profile||{},
   box.appendChild(el("p",{class:"hint",html:"Everything runs on your own Anthropic account, so you pay Anthropic directly for what you use. Create a key at <a href='https://console.anthropic.com/settings/keys' target='_blank' rel='noopener'>console.anthropic.com</a>. It's stored encrypted and never shown again. There's a limit of "+d.usage.cap+" AI actions a day to protect you from surprise costs; you've used "+d.usage.today+" today."}));
   box.appendChild(el("div",{style:"height:8px"}));box.appendChild(k);
   box.appendChild(el("div",{class:"acts"},[el("button",{class:"btn go",text:"Save key",onclick:function(e){var done=busy(e.currentTarget,"Checking the key");api("PUT","/api/r/key",{key:k.value.trim()}).then(function(){done();toast("Key saved");load()},function(er){done();fail(er)})}})]));
+  creditSettings(box);
   if(isFull())fullSettings(box);
   // requirements
   box.appendChild(el("h2",{},["Job requirements",el("span",{class:"hsub",text:"Each one becomes a pass or fail check"})]));
