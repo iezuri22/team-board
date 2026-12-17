@@ -141,6 +141,11 @@ textarea.mono{font:14px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace}
 .red.rmini .redsec.rsort .redbody,.rdrag.redsec .redbody{display:none}.red.rmini .redsec.rsort{padding-bottom:6px}
 .redadd{align-self:flex-start;border:1.5px dashed rgba(18,20,23,.2);background:transparent;border-radius:999px;padding:7px 16px;margin:4px 0 0 36px;font:inherit;font-weight:700;font-size:15px;color:#4b5563;cursor:pointer}.redadd:hover{border-color:#d9541a;color:#c2410c;border-style:solid;background:#fff}.redadd.big{padding:12px 22px;margin:14px 0 0}
 @media (max-width:700px){.redrole{grid-template-columns:1fr;padding-left:0}.redrow.two .redf{flex-wrap:wrap}.redrow.two .redf>.redin.b{flex:1 1 100%}}
+.obgoal{display:inline-block;margin-left:6px;padding:4px 10px;border-radius:999px;font-size:13px;letter-spacing:.06em;background:#f3f1ee;color:#6b7280}.obgoal.hit{background:#dcfce7;color:#166534}
+.obflag.done{background:#dcfce7;color:#166534}
+.obqs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 26px}.obq{display:flex;flex-direction:column;gap:8px;background:#fff;border:1px solid rgba(18,20,23,.07);border-radius:18px;padding:16px 18px;box-shadow:0 6px 18px rgba(18,20,23,.05);transition:border-color .2s,box-shadow .2s}.obq:focus-within{border-color:#d9541a;box-shadow:0 0 0 4px rgba(217,84,26,.12)}.obq.on{border-color:rgba(22,101,52,.25)}
+.obq{margin:0!important}.obq b{font-size:17px;line-height:1.35;letter-spacing:-.01em;font-weight:750}.obqin{font-weight:400!important;color:#121417;border:0;background:#f8f6f3;border-radius:12px;padding:11px 13px;font:inherit;font-size:16px;resize:none;outline:none;line-height:1.45;min-height:44px}.obqin:focus{background:#fff;box-shadow:inset 0 0 0 1.5px #d9541a}
+@media (max-width:800px){.obqs{grid-template-columns:1fr}}
 .confetti{position:fixed;inset:0;z-index:70;pointer-events:none}
 @media (max-width:900px){.obtiles{grid-template-columns:1fr 1fr}.obcols{grid-template-columns:1fr}.obbasics{grid-template-columns:1fr 1fr}.obgrid2{grid-template-columns:1fr}.obdiff{grid-template-columns:1fr}.obhero{grid-template-columns:1fr}.obbars{display:none}}
 .cbk{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin:10px 0 0;font-size:16px}.cbk .lv{font-weight:800}.cbk .lv.high{color:var(--green)}.cbk .lv.medium{color:var(--amber)}.cbk .lv.low{color:var(--red)}.cbk .w{color:var(--muted)}
@@ -486,19 +491,29 @@ function obReview(st,d,s){var r=s.review;
   if(!r){st.appendChild(big("No review yet."));st.appendChild(goBtn("Back to your resume",function(){obGo("resume")}));return}
   var tone=r.score>=80?"good":r.score>=60?"mid":"low",C=2*Math.PI*54,from=S.prevScore!=null?S.prevScore:0;
   var num=el("b",{text:String(from)}),ring=el("div",{class:"obring "+tone,html:'<svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="54" class="trk"/><circle cx="60" cy="60" r="54" class="val" stroke-dasharray="'+C+'" stroke-dashoffset="'+(C*(1-from/100))+'"/></svg>'});ring.appendChild(el("div",{class:"obringin"},[num,el("small",{text:"/ 100"})]));
-  var up=S.prevScore!=null&&r.score!==S.prevScore?el("span",{class:"obup",text:(r.score>S.prevScore?"Up from ":"Was ")+S.prevScore}):null;
-  st.appendChild(el("div",{class:"obhero"},[ring,el("div",{},[el("p",{class:"oblbl"},["Recruiter's take ",up]),el("h1",{class:"obhuge sm",text:r.readsAs}),el("p",{class:"obsub",text:r.verdict})])]));
+  var was=S.prevScore!=null?S.prevScore:r.prior?r.prior.score:null,up=was!=null&&r.score!==was?el("span",{class:"obup",text:(r.score>was?"Up from ":"Was ")+was}):null;
+  var fixedB=r.prior&&r.prior.total?el("span",{class:"obup",text:r.prior.done+" of "+r.prior.total+" fixed"}):null,goal=el("span",{class:"obgoal"+(r.score>=85?" hit":""),text:r.score>=85?"Ready to send":"Goal 85+"});
+  st.appendChild(el("div",{class:"obhero"},[ring,el("div",{},[el("p",{class:"oblbl"},["Recruiter's take ",up," ",fixedB," ",goal]),el("h1",{class:"obhuge sm",text:r.readsAs}),el("p",{class:"obsub",text:r.verdict})])]));
   setTimeout(function(){var v=ring.querySelector(".val");if(v)v.style.strokeDashoffset=String(C*(1-r.score/100));var t0=performance.now();(function f(t){var p=Math.min(1,(t-t0)/1100);num.textContent=String(Math.round(from+(r.score-from)*(1-Math.pow(1-p,3))));if(p<1)requestAnimationFrame(f)})(t0)},120);
   if((r.strengths||[]).length)st.appendChild(el("div",{class:"obflags stag"},[el("span",{class:"oblbl",text:"What's working"})].concat(r.strengths.map(function(x){return el("span",{class:"obflag",title:x.detail,text:x.title})}))));
   var ask=(r.missing||[]).length?el("button",{class:"oblink",text:"What recruiters will ask",onclick:function(){sheet("Recruiters will ask about",[el("p",{class:"hint",text:"If any of these are true, mention them in the interview and they'll make it into your resume."}),el("ul",{class:"obol"},r.missing.map(function(m){return el("li",{text:m})}))])}}):null;
+  if(r.prior&&(r.prior.fixed||[]).length)st.appendChild(el("div",{class:"obflags stag"},[el("span",{class:"oblbl",text:"Fixed"})].concat(r.prior.fixed.map(function(x){return el("span",{class:"obflag done",text:"✓ "+x})}))));
   var rebuilt=!!s.resumePrev,fx=r.fixes||[];
   if(fx.length){st.appendChild(el("div",{class:"obfixhead"},[el("h2",{class:"obh2",text:rebuilt?"Still worth a look":"What a rewrite fixes"}),el("span",{class:"obcount",text:String(fx.length)}),ask]));
     st.appendChild(el("div",{class:"obfl stag"},fx.map(function(f){return el("div",{class:"obfli "+f.priority},[el("i"),el("div",{},[el("b",{text:f.title}),el("span",{text:f.why})])])})))}
+  var known={};(s.resumeFacts||[]).forEach(function(f){known[f.q]=f.a});S.factAns=S.factAns||{};
+  var qs=[];fx.forEach(function(f){if(f.ask&&qs.indexOf(f.ask)<0)qs.push(f.ask)});(r.missing||[]).forEach(function(m){if(qs.length<6&&qs.indexOf(m)<0)qs.push(m)});qs=qs.slice(0,6);
+  if(qs.length){st.appendChild(el("div",{class:"obfixhead"},[el("h2",{class:"obh2",text:"Fill the gaps"})]));
+    st.appendChild(el("p",{class:"obfine",style:"margin:-4px 0 14px",text:"These are the facts the fixes need. Answer in a few words and skip anything that doesn't apply. This is what moves your score."}));
+    st.appendChild(el("div",{class:"obqs stag"},qs.map(function(q){var v=S.factAns[q]!=null?S.factAns[q]:(known[q]||""),t=el("textarea",{class:"obqin",rows:"1",placeholder:"Your answer",value:v});
+      var gr=function(){t.style.height="0px";t.style.height=(t.scrollHeight+2)+"px"};t.addEventListener("input",function(){S.factAns[q]=t.value;gr()});setTimeout(gr,0);
+      return el("label",{class:"obq"+(v?" on":"")},[el("b",{text:q}),t])})))}
+  var answers=function(){return qs.map(function(q){var a=S.factAns[q]!=null?S.factAns[q]:(known[q]||"");return {q:q,a:String(a).trim()}}).filter(function(x){return x.a})};
   var er=el("p",{class:"err"}),slot=el("div");
   var build=function(e){er.textContent="";var b=e&&e.currentTarget;if(b)b.disabled=true;slot.textContent="";slot.appendChild(loader(["Rewriting your bullets...","Applying the recruiter's fixes...","Sharpening your headline...","Checking every fact against your original..."]));
-    api("POST","/api/r/resume/rebuild").then(function(x){S.data.settings.resumeDraft=x.draft;confetti();obGo("review")},function(x){if(b)b.disabled=false;slot.textContent="";er.textContent=x.msg||"That didn't work. Try again."})};
+    api("POST","/api/r/resume/rebuild",{answers:answers()}).then(function(x){S.factAns={};S.data.settings.resumeDraft=x.draft;confetti();obGo("review")},function(x){if(b)b.disabled=false;slot.textContent="";er.textContent=x.msg||"That didn't work. Try again."})};
   st.appendChild(slot);st.appendChild(er);
-  if(rebuilt)st.appendChild(el("div",{class:"obfoot"},[goBtn("Next: quick interview",function(){S.prevScore=null;obGo("interview")}),el("button",{class:"obghost",text:"Build another version",onclick:build}),
+  if(rebuilt)st.appendChild(el("div",{class:"obfoot"},[goBtn("Next: quick interview",function(){S.prevScore=null;obGo("interview")}),el(qs.length?"button":"button",{class:"obghost",text:qs.length?"Build a new version with my answers":"Build another version",onclick:build}),
     el("button",{class:"oblink",text:"Undo, use my original",onclick:function(e){var done=busy(e.currentTarget,"Restoring");api("POST","/api/r/resume/accept",{undo:true}).then(function(){done();S.prevScore=null;return load()}).then(function(){obGo("review")},function(x){done();fail(x)})}})]));
   else st.appendChild(el("div",{class:"obfoot"},[goBtn("Build my better resume",build),el("button",{class:"oblink",text:"Skip, keep mine as is",onclick:function(){obGo("interview")}}),el("button",{class:"oblink",text:"Back",onclick:function(){obGo("resume")}})]))}
 
