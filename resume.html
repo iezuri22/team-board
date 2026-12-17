@@ -121,6 +121,20 @@ textarea.mono{font:14px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace}
 .rdots{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:16px 0 22px}.rlab{font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:#6b7280;margin-right:6px}.rdot{width:30px;height:30px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1.5px rgba(18,20,23,.15);cursor:pointer;transition:transform .15s}.rdot:hover{transform:scale(1.15)}.rdot.on{box-shadow:0 0 0 3px #d9541a}
 .obpaper{max-width:860px}
 @media (max-width:900px){.rtiles{grid-template-columns:repeat(3,minmax(0,1fr))}.obfl,.obchanges{grid-template-columns:1fr}}
+.redmode{display:inline-flex;background:#fff;border:1px solid rgba(18,20,23,.08);border-radius:999px;padding:5px;margin:8px 0 18px;box-shadow:0 6px 18px rgba(18,20,23,.05)}.redmode button{border:0;background:none;font:inherit;font-weight:800;font-size:16px;padding:11px 22px;border-radius:999px;cursor:pointer;color:#6b7280;transition:.2s}.redmode button.on{background:#121417;color:#fff}
+.red{display:flex;flex-direction:column;gap:12px;max-width:1100px;margin:0 0 10px}.redsec{background:#fff;border:1px solid rgba(18,20,23,.07);border-radius:20px;box-shadow:0 6px 18px rgba(18,20,23,.05);transition:transform .2s,box-shadow .2s,opacity .2s}.redsec.dragging{opacity:.4}.redsec.over{box-shadow:0 0 0 3px #d9541a;transform:scale(1.01)}
+.redst{display:flex;align-items:center;gap:10px;padding:14px 16px;cursor:pointer}.redhead .redst{cursor:default;padding-bottom:4px}.redst>b{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:#6b7280}
+.redgrip{cursor:grab;font-size:20px;color:#9aa0a8;padding:4px 6px;border-radius:8px;user-select:none}.redgrip:hover{background:#f3f1ee;color:#121417}.redgrip:active{cursor:grabbing}
+.redpeek{flex:1;min-width:0;color:#8a8f98;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.redtools{display:flex;gap:4px;margin-left:auto;flex:none}.redbtn{border:0;background:#f3f1ee;color:#121417;width:34px;height:34px;border-radius:10px;font-weight:900;font-size:15px;cursor:pointer;transition:.15s}.redbtn:hover{background:#121417;color:#fff}.redbtn.off{opacity:.25;pointer-events:none}.redbtn.x:hover{background:#ef4444}.redbtn.txt{width:auto;padding:0 14px;background:#fdeee6;color:#c2410c}.redbtn.txt:hover{background:#d9541a;color:#fff}
+.redin{width:100%;border:1.5px solid transparent;background:#f8f6f3;border-radius:12px;padding:10px 12px;font:inherit;font-size:16px;color:#121417;outline:none;resize:none;line-height:1.45;transition:border-color .15s,background .15s}.redin:hover{background:#f3f1ee}.redin:focus{border-color:#d9541a;background:#fff}
+.redin.sect{width:auto;flex:0 1 260px;font-weight:900;text-transform:uppercase;letter-spacing:.06em;font-size:15px;background:transparent;padding:6px 8px}.redin.sect:focus{background:#fff}
+.redhead{padding-bottom:14px}.redhead .redin{display:block;margin:6px 16px 0;width:calc(100% - 32px)}.redin.name{font-size:24px;font-weight:900;letter-spacing:-.02em}.redin.hl{font-weight:700}
+.redbody{padding:0 16px 16px;display:flex;flex-direction:column;gap:10px}.redjob,.redplain{display:flex;flex-direction:column;gap:8px;border-radius:16px}.redjob{background:#fbfaf8;border:1px solid rgba(18,20,23,.06);padding:12px}
+.redjobh{display:flex;gap:8px;align-items:center}.redin.co{font-weight:800}.redrole{display:grid;grid-template-columns:1fr 240px;gap:8px}.redin.b{font-weight:700}.redin.dates{color:#4b5563}
+.redli,.redp,.redsk{display:flex;gap:8px;align-items:flex-start}.redli .dot{flex:none;width:7px;height:7px;border-radius:50%;background:#d9541a;margin-top:18px}.redsk .redin.b{flex:0 0 200px}
+.redadd{align-self:flex-start;border:1.5px dashed rgba(18,20,23,.2);background:transparent;border-radius:999px;padding:8px 16px;font:inherit;font-weight:700;font-size:15px;color:#4b5563;cursor:pointer}.redadd:hover{border-color:#d9541a;color:#c2410c;border-style:solid;background:#fff}.redadd.big{padding:12px 22px}.redrm{align-self:flex-start;font-size:14px;color:#b42318}
+@media (max-width:700px){.redrole{grid-template-columns:1fr}.redsk{flex-wrap:wrap}.redsk .redin.b{flex:1 1 100%}.redpeek{display:none}}
 .confetti{position:fixed;inset:0;z-index:70;pointer-events:none}
 @media (max-width:900px){.obtiles{grid-template-columns:1fr 1fr}.obcols{grid-template-columns:1fr}.obbasics{grid-template-columns:1fr 1fr}.obgrid2{grid-template-columns:1fr}.obdiff{grid-template-columns:1fr}.obhero{grid-template-columns:1fr}.obbars{display:none}}
 .cbk{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin:10px 0 0;font-size:16px}.cbk .lv{font-weight:800}.cbk .lv.high{color:var(--green)}.cbk .lv.medium{color:var(--amber)}.cbk .lv.low{color:var(--red)}.cbk .w{color:var(--muted)}
@@ -366,10 +380,12 @@ function resumeView(){var d=S.data,box=el("div"),md=d.settings.resume||"";
     api("POST","/api/r/resume/import",{text:raw.value}).then(function(){done();toast("Resume saved");load()},function(e){done();er.textContent=e.msg||"That didn't work."})}});
   if(!md){box.appendChild(raw);box.appendChild(el("div",{class:"acts"},[imp]));box.appendChild(er);return box}
   var pv=el("div",{class:"paper"}),ed=el("textarea",{class:"in mono",style:"min-height:520px;display:none"});ed.value=md;
-  var editing=false,eb=el("button",{class:"btn",text:"Edit",onclick:function(){editing=!editing;ed.style.display=editing?"":"none";pv.style.display=editing?"none":"";eb.textContent=editing?"Preview":"Edit";if(!editing)preview(pv,resumeDoc(ed.value))}});
+  var edBox=el("div",{style:"display:none;max-width:1100px"}),editing=false,setEd=function(on){editing=on;edBox.style.display=on?"":"none";pv.style.display=on?"none":"";ed.style.display="none";eb.textContent=on?"Preview":"Edit and rearrange";if(on){edBox.textContent="";edBox.appendChild(resumeEditor(ed.value,function(m){ed.value=m}))}else preview(pv,resumeDoc(ed.value))},
+    eb=el("button",{class:"btn",text:"Edit and rearrange",onclick:function(){setEd(!editing)}});
   box.appendChild(el("div",{class:"acts"},[eb,el("button",{class:"btn go",text:"Save",onclick:function(){api("PUT","/api/r/settings",{resume:ed.value}).then(function(){toast("Saved");load()},fail)}}),el("button",{class:"btn",text:"Download PDF",onclick:function(){printResume(ed.value)}})]));
-  box.appendChild(el("h2",{},["Look",el("span",{class:"hsub",text:"Applies to your PDFs and every tailored resume"})]));box.appendChild(stylePicker(md,function(){var y=window.scrollY;render();window.scrollTo(0,y)}));
-  box.appendChild(pv);box.appendChild(ed);setTimeout(function(){preview(pv,resumeDoc(md))},0);
+  box.appendChild(el("h2",{},["Look",el("span",{class:"hsub",text:"Applies to your PDFs and every tailored resume"})]));box.appendChild(stylePicker(md,function(){var y=window.scrollY,H=document.body.scrollHeight;S.keepEdit=editing;render();document.body.style.minHeight=H+"px";window.scrollTo(0,y);setTimeout(function(){window.scrollTo(0,y)},40);setTimeout(function(){document.body.style.minHeight=""},1500)}));
+  box.appendChild(pv);box.appendChild(edBox);box.appendChild(ed);if(S.keepEdit){S.keepEdit=false;setTimeout(function(){setEd(true)},0)}else setTimeout(function(){preview(pv,resumeDoc(md))},0);
+  box.appendChild(el("button",{class:"linkish",style:"margin:10px 0",text:"Edit as plain text",onclick:function(){setEd(false);ed.style.display="";pv.style.display="none"}}));
   box.appendChild(el("details",{},[el("summary",{text:"Replace it with a different resume"}),raw,el("div",{class:"acts"},[imp]),er]));
   box.appendChild(el("details",{},[el("summary",{text:"How the editor format works"}),el("p",{class:"note",html:"<b># Name</b> on the first line, your contact line under it, then a <b>**bold headline**</b>. Sections start with <b>## </b>, companies with <b>### </b>, job titles look like <b>**Title** - (Jan 2022 - Present)</b>, and bullets start with <b>- </b>. Skills are lines like <b>**Tools:** Excel, SQL</b>."})]));
   return box}
@@ -380,7 +396,7 @@ var OB_TOPICS={direction:"Direction",level:"Level",location:"Location",pay:"Pay"
 var MIC='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>';
 function obStep(){if(S.obForce)return S.obForce;var k=read("ay-ob-step");return k&&OB_STEPS.concat([["done"]]).some(function(x){return x[0]===k})?k:"welcome"}
 function obGo(step){S.obForce=null;store("ay-ob-step",step);S.obStepNow=step;S.obW=0;S.fixI=0;render();var x=document.querySelector(".obx");if(x)x.scrollTop=0}
-function obRe(){var o=document.querySelector(".obx"),y=o?o.scrollTop:0;S.obStill=true;render();S.obStill=false;o=document.querySelector(".obx");if(o)o.scrollTop=y}
+function obRe(){var o=document.querySelector(".obx"),y=o?o.scrollTop:0,H=o?o.scrollHeight:0;S.obStill=true;render();S.obStill=false;o=document.querySelector(".obx");if(!o)return;var st=o.querySelector(".obstage");if(st&&H)st.style.minHeight=Math.max(0,H-st.offsetTop)+"px";o.scrollTop=y;setTimeout(function(){o.scrollTop=y},40)}
 function obBack(){var step=S.obStepNow||obStep();if(step==="welcome"){S.obW=Math.max(0,(S.obW||0)-1);clearTimeout(S.obT);render();return}var i=OB_STEPS.findIndex(function(x){return x[0]===step});var prev=step==="done"?"screen":i>0?OB_STEPS[i-1][0]:"welcome";obGo(prev);if(prev==="welcome"){S.obW=2;render()}}
 function obLeave(){S.obSkip=true;S.obForce=null;S.obStepNow=null;clearTimeout(S.obT);render()}
 function onboardView(){var d=S.data,s=d.settings,step=S.obStepNow||obStep(),i=OB_STEPS.findIndex(function(x){return x[0]===step});clearTimeout(S.obT);
@@ -484,14 +500,94 @@ function obDraft(st,d,s){var dr=s.resumeDraft;
   st.appendChild(big("Your new |resume.|"));st.appendChild(sub("Same facts, a sharper story. Pick a look that feels like you."));
   if((dr.changes||[]).length)st.appendChild(el("ul",{class:"obchanges stag"},dr.changes.map(function(c){return el("li",{text:c})})));
   st.appendChild(el("h2",{class:"obh2",style:"margin:34px 0 14px",text:"Pick a look"}));
-  var pv=el("div",{class:"paper obpaper"});
+  var pv=el("div",{class:"paper obpaper"}),mode=S.draftMode||"preview";
   st.appendChild(stylePicker(dr.md,obRe));
-  st.appendChild(pv);setTimeout(function(){preview(pv,resumeDoc(dr.md))},0);
+  st.appendChild(modeToggle(mode,function(m){S.draftMode=m;obRe()}));
+  if(mode==="edit"){st.appendChild(el("p",{class:"obfine",style:"margin:0 0 12px",text:"Drag a section by its handle or use the arrows. Tap Edit on a section to change the wording. Changes save as you go."}));
+    st.appendChild(resumeEditor(dr.md,function(m){dr.md=m;S.draftEdited=true;clearTimeout(S.draftT);S.draftT=setTimeout(function(){api("POST","/api/r/resume/accept",{saveDraft:m}).catch(function(){})},1200)}))}
+  else{st.appendChild(pv);setTimeout(function(){preview(pv,resumeDoc(dr.md))},0)}
   var er=el("p",{class:"err"});st.appendChild(er);
   st.appendChild(el("div",{class:"obfoot"},[goBtn("Use this resume",function(e){var b=e.currentTarget,done=busy(b,"Saving");S.prevScore=(s.review||{}).score;st.appendChild(loader(["Saving your new resume...","Scoring it like a recruiter..."]));
-      api("POST","/api/r/resume/accept").then(function(){return api("POST","/api/r/resume/review")}).then(function(){return load()}).then(function(){done();confetti();obGo("review")},function(x){done();er.textContent=x.msg||"That didn't work.";load()})}),
-    el("button",{class:"obghost",text:"Rebuild it",onclick:function(e){var done=busy(e.currentTarget,"Rebuilding");api("POST","/api/r/resume/rebuild").then(function(x){done();S.data.settings.resumeDraft=x.draft;obGo("review")},function(x){done();fail(x)})}}),
+      clearTimeout(S.draftT);api("POST","/api/r/resume/accept",{md:dr.md}).then(function(){S.draftMode=null;S.draftEdited=false;return api("POST","/api/r/resume/review")}).then(function(){return load()}).then(function(){done();confetti();obGo("review")},function(x){done();er.textContent=x.msg||"That didn't work.";load()})}),
+    el("button",{class:"obghost",text:"Rebuild it",onclick:function(e){if(S.draftEdited&&!confirm("Rebuilding replaces your edits. Continue?"))return;S.draftEdited=false;var done=busy(e.currentTarget,"Rebuilding");api("POST","/api/r/resume/rebuild").then(function(x){done();S.data.settings.resumeDraft=x.draft;obGo("review")},function(x){done();fail(x)})}}),
     el("button",{class:"oblink",text:"Keep my original",onclick:function(){api("POST","/api/r/resume/accept",{discard:true}).then(function(){delete S.data.settings.resumeDraft;obGo("review")},fail)}})]))}
+
+// ---------- block editor: move sections, jobs and bullets, edit wording without markdown ----------
+var RROLE=/^\*\*(.+?)\*\*\s*[—-]\s*(.*?)\s*(?:\(([^)]*)\))?\s*$/;
+function rParse(md){var L=String(md||"").split(/\r?\n/),doc={head:{name:"",contact:"",headline:"",extra:[]},sections:[]},cur=null;
+  L.forEach(function(raw){var t=raw.trim(),m;if(/^-{3,}$/.test(t))return;
+    if(/^## /.test(t)){cur={title:t.slice(3).trim(),blocks:[]};doc.sections.push(cur);return}
+    if(!t)return;
+    if(!cur){if(/^# /.test(t)&&!doc.head.name){doc.head.name=t.slice(2).trim();return}
+      if(doc.head.name&&!doc.head.contact&&!/^\*\*/.test(t)){doc.head.contact=t;return}
+      if(/^\*\*[^*].*\*\*$/.test(t)&&!doc.head.headline){doc.head.headline=t.slice(2,-2);return}
+      doc.head.extra.push(t);return}
+    var sk=/SKILL/i.test(cur.title);
+    if(/^### /.test(t))cur.blocks.push({t:"org",text:t.slice(4)});
+    else if(/^[-*] /.test(t))cur.blocks.push({t:"li",text:t.slice(2)});
+    else if(sk&&(m=t.match(/^\*\*(.+?)\*\*\s*(.*)$/)))cur.blocks.push({t:"sk",label:m[1].replace(/:\s*$/,""),items:m[2].replace(/^:\s*/,"")});
+    else if(!sk&&(m=t.match(RROLE)))cur.blocks.push({t:"role",title:m[1],sub:m[2]||"",dates:m[3]||""});
+    else if(m=t.match(/^\*\*([^*]+?)\*\*(\s*[,|·]?\s*)(.*)$/))cur.blocks.push({t:"pb",title:m[1],sep:m[2],text:m[3]});
+    else cur.blocks.push({t:"p",text:t})});
+  return doc}
+function rSerialize(doc){var h=doc.head,o=["# "+(h.name||"").trim()];if(h.contact)o.push(h.contact.trim());if(h.headline)o.push("**"+h.headline.trim()+"**");h.extra.forEach(function(x){o.push(x)});
+  doc.sections.forEach(function(sec){o.push("","---","","## "+(sec.title||"SECTION").trim().toUpperCase(),"");
+    sec.blocks.forEach(function(b,k){var v=function(x){return String(x||"").replace(/\s*\n\s*/g," ").trim()};
+      if(b.t==="org"){if(k)o.push("");o.push("### "+v(b.text))}
+      else if(b.t==="role")o.push("**"+v(b.title)+"** — "+(v(b.sub)?v(b.sub)+" ":"")+(v(b.dates)?"("+v(b.dates)+")":""));
+      else if(b.t==="li"){if(v(b.text))o.push("- "+v(b.text))}
+      else if(b.t==="pb"){if(v(b.title)||v(b.text))o.push("**"+v(b.title)+"**"+(v(b.text)?(b.sep||", ")+v(b.text):""))}
+      else if(b.t==="sk"){if(v(b.label)||v(b.items))o.push("**"+v(b.label)+":** "+v(b.items))}
+      else if(v(b.text))o.push(v(b.text))})});
+  return o.join("\n").replace(/\n{3,}/g,"\n\n")+"\n"}
+function resumeEditor(md,onChange){var doc=rParse(md),root=el("div",{class:"red"}),T,open=S.redOpen||(S.redOpen={});
+  var changed=function(){clearTimeout(T);T=setTimeout(function(){onChange(rSerialize(doc))},300)};
+  var grow=function(e){if(!e.isConnected||!e.offsetWidth)return;e.style.height="0px";e.style.height=(e.scrollHeight+3)+"px"};
+  var field=function(obj,key,ph,cls,multi){var e=el(multi?"textarea":"input",{class:"redin "+(cls||""),placeholder:ph||"",rows:multi?"1":null,value:obj[key]||""});
+    e.addEventListener("input",function(){obj[key]=e.value;if(multi)grow(e);changed()});if(multi){setTimeout(function(){grow(e)},0);setTimeout(function(){grow(e)},120)}return e};
+  var ib=function(txt,title,fn,cls){return el("button",{type:"button",class:"redbtn "+(cls||""),title:title,"aria-label":title,text:txt,onclick:function(e){e.stopPropagation();fn()}})};
+  var redo=function(){draw();changed()};
+  var mv=function(arr,i,d){var j=i+d;if(j<0||j>=arr.length)return;arr.splice(j,0,arr.splice(i,1)[0]);redo()};
+  function entries(sec){var out=[],cur=null;sec.blocks.forEach(function(b,i){if(b.t==="org"||!cur){cur={start:i,end:i+1};out.push(cur)}else cur.end=i+1});return out}
+  function blockRow(sec,b,i,ent){var bl=sec.blocks;
+    if(b.t==="org")return null;
+    if(b.t==="role")return el("div",{class:"redrole"},[field(b,"title","Job title","b"),field(b,"dates","Dates, like Jan 2022 - Present","dates")]);
+    if(b.t==="sk")return el("div",{class:"redsk"},[field(b,"label","Group","b"),field(b,"items","Skills, separated by commas","",true),ib("×","Remove this line",function(){bl.splice(i,1);redo()},"x")]);
+    if(b.t==="pb")return el("div",{class:"redsk"},[field(b,"title","Degree or title","b"),field(b,"text","School, year","",true),ib("×","Remove this line",function(){bl.splice(i,1);redo()},"x")]);
+    if(b.t==="li"){var up=i>ent.start&&bl[i-1].t==="li",dn=i+1<ent.end&&bl[i+1].t==="li";
+      return el("div",{class:"redli"},[el("span",{class:"dot"}),field(b,"text","What you did and what changed because of it","",true),el("div",{class:"redtools"},[ib("↑","Move bullet up",function(){mv(bl,i,-1)},up?"":"off"),ib("↓","Move bullet down",function(){mv(bl,i,1)},dn?"":"off"),ib("×","Delete bullet",function(){bl.splice(i,1);redo()},"x")])])}
+    return el("div",{class:"redp"},[field(b,"text","Text","",true),ib("×","Remove this line",function(){bl.splice(i,1);redo()},"x")])}
+  function draw(){root.textContent="";var h=doc.head;
+    root.appendChild(el("div",{class:"redsec redhead"},[el("div",{class:"redst"},[el("b",{text:"Top of the page"})]),field(h,"name","Your name","name"),field(h,"contact","City, email, phone, LinkedIn"),field(h,"headline","Headline, like Data Analyst | SQL | Tableau","hl")]));
+    doc.sections.forEach(function(sec,si){var key=sec.title+"#"+si,isOpen=!!open[sec.title],card=el("div",{class:"redsec"+(isOpen?" open":"")});
+      var handle=el("span",{class:"redgrip",title:"Drag to move",text:"⠿"});
+      handle.addEventListener("mousedown",function(){card.draggable=true});handle.addEventListener("touchstart",function(){card.draggable=true},{passive:true});
+      card.addEventListener("dragstart",function(e){S.redDrag=si;card.classList.add("dragging");try{e.dataTransfer.setData("text/plain",String(si))}catch(x){}e.dataTransfer.effectAllowed="move"});
+      card.addEventListener("dragend",function(){card.draggable=false;card.classList.remove("dragging");[].forEach.call(root.querySelectorAll(".over"),function(x){x.classList.remove("over")})});
+      card.addEventListener("dragover",function(e){if(S.redDrag==null)return;e.preventDefault();card.classList.add("over")});
+      card.addEventListener("dragleave",function(){card.classList.remove("over")});
+      card.addEventListener("drop",function(e){e.preventDefault();var from=S.redDrag;S.redDrag=null;if(from==null||from===si)return draw();doc.sections.splice(si,0,doc.sections.splice(from,1)[0]);redo()});
+      var first=(sec.blocks.filter(function(b){return b.t!=="role"})[0]||{}),peek=String(first.title&&first.t==="pb"?first.title:first.text||first.label||"").replace(/\*\*/g,"");
+      var titleIn=field(sec,"title","Section name","sect");titleIn.addEventListener("click",function(e){e.stopPropagation()});
+      var head=el("div",{class:"redst",onclick:function(){open[sec.title]=!isOpen;draw()}},[handle,titleIn,el("span",{class:"redpeek",text:isOpen?"":peek}),
+        el("div",{class:"redtools"},[ib("↑","Move section up",function(){mv(doc.sections,si,-1)},si?"":"off"),ib("↓","Move section down",function(){mv(doc.sections,si,1)},si<doc.sections.length-1?"":"off"),ib(isOpen?"Done":"Edit",isOpen?"Close":"Edit this section",function(){open[sec.title]=!isOpen;draw()},"txt")])]);
+      card.appendChild(head);
+      if(isOpen){var body=el("div",{class:"redbody"}),ents=entries(sec),hasOrg=sec.blocks.some(function(b){return b.t==="org"});
+        ents.forEach(function(ent,ei){var box=el("div",{class:hasOrg&&sec.blocks[ent.start].t==="org"?"redjob":"redplain"});
+          if(sec.blocks[ent.start].t==="org"){var ob=sec.blocks[ent.start],eL=ent.end-ent.start;
+            var moveEnt=function(d){var tgt=ents[ei+d];if(!tgt)return;var chunk=sec.blocks.splice(ent.start,eL);var at=d<0?tgt.start:tgt.end-eL;sec.blocks.splice(at,0,...chunk);redo()};
+            box.appendChild(el("div",{class:"redjobh"},[field(ob,"text","Company, City","co"),el("div",{class:"redtools"},[ib("↑","Move job up",function(){moveEnt(-1)},ei>0&&sec.blocks[ents[ei-1].start].t==="org"?"":"off"),ib("↓","Move job down",function(){moveEnt(1)},ei<ents.length-1?"":"off"),ib("×","Delete this job",function(){if(confirm("Delete "+(ob.text||"this job")+" from your resume?")){sec.blocks.splice(ent.start,eL);redo()}},"x")])]))}
+          for(var i=ent.start;i<ent.end;i++){var r=blockRow(sec,sec.blocks[i],i,ent);if(r)box.appendChild(r)}
+          var isSk=/SKILL/i.test(sec.title),hasLi=sec.blocks.slice(ent.start,ent.end).some(function(b){return b.t==="li"||b.t==="role"});
+          box.appendChild(el("button",{type:"button",class:"redadd",text:isSk?"+ Add a skill group":hasLi?"+ Add a bullet":"+ Add a line",onclick:function(){sec.blocks.splice(ent.end,0,isSk?{t:"sk",label:"",items:""}:hasLi?{t:"li",text:""}:{t:"p",text:""});draw();changed();var all=root.querySelectorAll(".redsec.open .redin");}}));
+          body.appendChild(box)});
+        if(!sec.blocks.length)body.appendChild(el("button",{type:"button",class:"redadd",text:"+ Add a line",onclick:function(){sec.blocks.push({t:"p",text:""});redo()}}));
+        body.appendChild(el("button",{type:"button",class:"oblink redrm",text:"Remove this section",onclick:function(){if(confirm("Remove the "+sec.title+" section?")){doc.sections.splice(si,1);redo()}}}));
+        card.appendChild(body)}
+      root.appendChild(card)});
+    root.appendChild(el("button",{type:"button",class:"redadd big",text:"+ Add a section",onclick:function(){var n=prompt("Section name, like CERTIFICATIONS or PROJECTS");if(!n)return;doc.sections.push({title:n.toUpperCase(),blocks:[{t:"p",text:""}]});open[n.toUpperCase()]=true;redo()}}))}
+  draw();return root}
+function modeToggle(cur,set){return el("div",{class:"redmode"},[["preview","Preview"],["edit","Edit and rearrange"]].map(function(m){return el("button",{type:"button",class:cur===m[0]?"on":"",text:m[1],onclick:function(){if(cur!==m[0])set(m[0])}})}))}
 
 // resume looks: same content and structure, different layout and color, so resumes don't all look alike
 var RTPL=[
