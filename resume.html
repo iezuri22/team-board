@@ -49,27 +49,60 @@ textarea.mono{font:14px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace}
 .pill.trap{background:rgba(168,98,7,.1);color:var(--amber);margin-left:6px;padding:2px 9px;border:0;border-radius:999px}
 .credit{display:flex;gap:28px;flex-wrap:wrap;align-items:flex-end;margin:12px 0 6px}.credit .n{font-size:34px;font-weight:800;letter-spacing:-.02em;line-height:1}.credit .n.low{color:var(--red)}.credit small{display:block;font-size:13.5px;color:var(--muted);margin-top:4px}.cbar{height:8px;background:var(--soft);border-radius:99px;overflow:hidden;margin:8px 0 4px}.cbar i{display:block;height:100%;background:var(--green)}.cbar i.low{background:var(--red)}.crow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px}.crow .in{width:190px}.ctab{width:100%;border-collapse:collapse;font-size:15px;margin-top:8px}.ctab td{padding:6px 0;border-bottom:1px solid var(--line)}.ctab td+td{text-align:right;color:var(--muted)}
 .banner.warn{border-left-color:var(--amber);background:rgba(168,98,7,.06)}
-.ob{max-width:900px}.obh{font-size:40px;letter-spacing:-.03em;margin:8px 0 10px}.oblede{font-size:18px;color:var(--muted);margin:0 0 22px;line-height:1.55;max-width:760px}
-.btn.lg{padding:12px 22px;font-size:16.5px;border-radius:12px}
-.obnav{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 22px}.obdot{display:flex;align-items:center;gap:7px;font-size:14px;color:var(--faint);padding:5px 12px 5px 6px;border-radius:999px;background:var(--soft)}.obdot i{font-style:normal;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:#fff;font-weight:700;font-size:12.5px}.obdot.on{background:var(--fg);color:#fff}.obdot.on i{background:var(--accent);color:#fff}.obdot.done{color:var(--green);background:var(--green-wash)}.obdot.done i{background:var(--green);color:#fff}
-@media (max-width:640px){.obdot b{display:none}.obdot{padding:4px}}
-.obcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:6px 0 24px}.obcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}.obcard .obn{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--accent-wash);color:var(--accent);font-weight:800;font-size:14px;margin-bottom:10px}.obcard b{display:block;font-size:17px;margin-bottom:4px}.obcard p{margin:0;color:var(--muted);font-size:15px;line-height:1.5}
-.obsteps{margin:0 0 22px;padding-left:22px;font-size:16.5px;line-height:1.55}.obsteps li{margin:0 0 10px}
-.obfield{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:0 0 14px}.obfield .crow .in{width:auto;flex:1;min-width:180px}.ok{color:var(--green);font-weight:600;font-size:15px;margin:10px 0 0}
-.drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;border:2px dashed #cfd3d9;border-radius:16px;padding:44px 20px;background:var(--card);cursor:pointer;text-align:center;transition:.15s}.drop:hover,.drop.over{border-color:var(--accent);background:var(--accent-wash)}.drop b{font-size:19px}.drop span{color:var(--muted);font-size:15px}
-.obstatus{font-size:16px;color:var(--fg);margin:14px 0}.obhave{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:var(--green-wash);border-radius:12px;padding:12px 16px;margin:0 0 14px}.obhave p{margin:0;flex:1;font-weight:600;color:var(--green)}
-.obscore{display:flex;gap:22px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin:4px 0 6px}.ring{width:104px;height:104px;border-radius:50%;display:grid;place-content:center;text-align:center;flex:none;border:8px solid var(--soft)}.ring b{font-size:36px;line-height:1;letter-spacing:-.03em}.ring small{font-size:12.5px;color:var(--muted)}.ring.good{border-color:var(--green)}.ring.mid{border-color:var(--amber)}.ring.low{border-color:var(--red)}.obreads{margin:0 0 6px;font-size:16.5px}.obverdict{margin:0;color:var(--muted);font-size:16px;line-height:1.5}
-.oblist{margin:6px 0 0;padding:0;list-style:none}.oblist li{padding:10px 0;border-bottom:1px solid var(--line);font-size:16px}.oblist li b{display:block}.oblist li span{color:var(--muted)}.oblist.good li b::before{content:"✓ ";color:var(--green)}
-.fix{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:0 0 10px}.fixh{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.fixh b{font-size:16.5px}.fix .why{margin:6px 0 0;color:var(--muted);font-size:15.5px}.pr{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;padding:2px 9px;border-radius:999px}.pr.high{background:var(--red-wash);color:var(--red)}.pr.medium{background:rgba(168,98,7,.1);color:var(--amber)}.pr.low{background:var(--soft);color:var(--muted)}
-.diff{margin:10px 0 0;border-radius:10px;overflow:hidden;border:1px solid var(--line)}.diff p{margin:0;padding:9px 12px;font-size:15px}.diff .was{background:var(--red-wash);color:var(--muted);text-decoration:line-through}.diff .now{background:var(--green-wash)}
-.ivtopics{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px}.ivlog{display:flex;flex-direction:column;gap:10px;margin:0 0 14px}.bub{max-width:640px;padding:12px 16px;border-radius:16px;font-size:16.5px;line-height:1.5;white-space:pre-wrap}.bub.ai{background:var(--card);border:1px solid var(--line);align-self:flex-start;border-bottom-left-radius:5px}.bub.me{background:var(--fg);color:#fff;align-self:flex-end;border-bottom-right-radius:5px}
-.bub.typing i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--faint);margin:0 2px;animation:blink 1s infinite}.bub.typing i:nth-child(2){animation-delay:.2s}.bub.typing i:nth-child(3){animation-delay:.4s}@keyframes blink{0%,100%{opacity:.25}50%{opacity:1}}
-.ivchips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}.ivchip{border:1px solid var(--accent);color:var(--accent);background:#fff;border-radius:999px;padding:7px 14px;font-size:15px;font-weight:600;cursor:pointer}.ivchip:hover{background:var(--accent-wash)}
-.ivbox{display:flex;gap:8px;align-items:flex-end}.ivbox textarea{flex:1;min-height:52px}.btn.mic{font-size:18px;padding:9px 12px}.btn.mic.on{background:var(--red-wash);border-color:var(--red)}
-.heard{background:var(--accent-wash);border-radius:14px;padding:16px 18px;margin:0 0 6px}.heard b{display:block;color:var(--accent);margin-bottom:4px}.heard p{margin:0 0 6px;font-size:16.5px;line-height:1.5}.heard .edge{font-size:15px;color:var(--muted);margin:0}.heard .edge b{display:inline;color:var(--fg)}
-.chip.big{font-size:15px;padding:5px 6px 5px 12px;display:inline-flex;align-items:center;gap:4px}.x{border:0;background:none;color:var(--faint);font-size:18px;line-height:1;cursor:pointer;padding:0 4px}.x:hover{color:var(--red)}
-.rules{list-style:none;margin:0 0 8px;padding:0}.rules li{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;padding:10px 12px;border-radius:10px;margin:0 0 6px;background:var(--card);border:1px solid var(--line);border-left:3px solid var(--line)}.rules li div b{display:block;font-size:15.5px}.rules li div span{font-size:14.5px;color:var(--muted)}.rules li.no{border-left-color:var(--red)}.rules li.mh{border-left-color:var(--fg)}.ob .crow .in{flex:1;width:auto;min-width:200px}.rules li.add{border-left-color:var(--green)}.rules li.none{color:var(--faint);font-size:15px}
-.obskip{margin:30px 0 0;font-size:14px}
+.obx{position:fixed;inset:0;z-index:40;overflow-y:auto;color:#121417;background:#faf7f3;font-size:18px;--c1:#d9541a}
+.obx::before{content:"";position:fixed;inset:-20%;background:radial-gradient(36% 40% at 14% 10%,rgba(217,84,26,.16),transparent 70%),radial-gradient(30% 36% at 90% 18%,rgba(242,163,58,.12),transparent 70%);animation:blob 16s ease-in-out infinite alternate;z-index:0;pointer-events:none}
+@keyframes blob{to{transform:translate(4%,3%) scale(1.06)}}
+.obx>*{position:relative;z-index:1}
+.obtop{display:flex;align-items:center;gap:22px;padding:18px clamp(20px,5vw,72px)}.obbrand{color:#121417;font-size:20px}
+.obbars{flex:1;display:flex;gap:6px;max-width:700px}.obbars i{flex:1;height:5px;border-radius:9px;background:rgba(18,20,23,.09);position:relative;overflow:hidden}.obbars i.done::after,.obbars i.on::after{content:"";position:absolute;inset:0;background:var(--c1);transform-origin:left}.obbars i.on::after{animation:fill .9s ease both}@keyframes fill{from{transform:scaleX(0)}}
+.obclose{border:0;background:rgba(18,20,23,.05);color:#121417;font-weight:700;cursor:pointer;font-size:14px;padding:8px 14px;border-radius:999px;margin-left:auto}.obclose:hover{background:rgba(18,20,23,.1)}
+.obstage{width:min(1500px,100%);margin:0 auto;padding:clamp(20px,6vh,80px) clamp(20px,5vw,72px) 110px;animation:obIn .5s cubic-bezier(.2,.9,.25,1)}.obstage.tap{cursor:pointer;min-height:75vh;display:flex;flex-direction:column;justify-content:center}
+@keyframes obIn{from{opacity:0;transform:translateY(26px) scale(.98)}}
+.stag>*{animation:obIn .55s cubic-bezier(.2,.9,.25,1) both}.stag>*:nth-child(2){animation-delay:.07s}.stag>*:nth-child(3){animation-delay:.14s}.stag>*:nth-child(4){animation-delay:.21s}.stag>*:nth-child(5){animation-delay:.28s}.stag>*:nth-child(6){animation-delay:.35s}
+.oblbl{font-size:14px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--c1);margin:0 0 12px}
+.obhuge{font-size:clamp(46px,8vw,120px);line-height:.95;letter-spacing:-.055em;font-weight:900;margin:0 0 18px;max-width:1400px}.obhuge.sm{font-size:clamp(32px,4.4vw,64px);line-height:1}
+.obhuge .hl{display:inline-block;background:var(--c1);color:#fff;padding:0 .14em .04em;border-radius:.16em;transform:rotate(-1deg);margin:.04em 0;box-shadow:0 12px 32px rgba(217,84,26,.25)}
+.obsub{font-size:clamp(19px,2vw,26px);color:#4b5563;margin:0 0 34px;max-width:1000px;line-height:1.35;font-weight:500}
+.obgo{display:inline-flex;align-items:center;gap:10px;background:#121417;color:#fff;border:0;border-radius:999px;padding:18px 34px;font-size:19px;font-weight:800;cursor:pointer;box-shadow:0 12px 28px rgba(18,20,23,.18);transition:transform .15s,box-shadow .15s;text-decoration:none}.obgo:hover{transform:translateY(-2px) scale(1.03);box-shadow:0 16px 36px rgba(18,20,23,.24)}.obgo:disabled{opacity:.4;transform:none;cursor:default}.obgo.sm{padding:14px 22px;font-size:16.5px}
+.obghost{background:#fff;border:1.5px solid rgba(18,20,23,.15);color:#121417;border-radius:999px;padding:12px 22px;font-size:16.5px;font-weight:800;cursor:pointer}.obghost:hover{border-color:#121417}
+.oblink{border:0;background:none;color:var(--c1);font-weight:700;font-size:16px;cursor:pointer;padding:6px 0}.oblink:hover{text-decoration:underline;text-underline-offset:4px}
+.obfoot{display:flex;gap:22px;align-items:center;flex-wrap:wrap;margin-top:34px}.obfine{font-size:14.5px;color:#6b7280}.obhint{margin-top:40px;font-size:15px;color:#6b7280;animation:pulse 1.6s infinite}@keyframes pulse{50%{opacity:.35}}
+.obdots{display:flex;gap:8px;margin-top:30px}.obdots i{width:10px;height:10px;border-radius:50%;background:rgba(18,20,23,.14);transition:width .3s}.obdots i.on{background:var(--c1);width:28px;border-radius:9px}
+.obtiles{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin:10px 0 40px}.obtile,.obcell,.obfix,.obcol{background:#fff;border:1px solid rgba(18,20,23,.06);border-radius:28px;box-shadow:0 10px 30px rgba(18,20,23,.05)}
+.obtile{padding:26px 24px 28px;transition:transform .2s,box-shadow .2s}.obtile:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(18,20,23,.1)}.obtile .n{display:block;font-size:64px;font-weight:900;line-height:1;letter-spacing:-.05em;margin-bottom:18px;color:var(--c1)}.obtile b{display:block;font-size:22px;letter-spacing:-.02em}.obtile small{display:block;font-size:16px;color:#6b7280;margin-top:4px}
+.obgrid2{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:6px 0 10px}.obcell{padding:28px}.obcell b{display:block;font-size:24px;letter-spacing:-.02em;margin:16px 0 14px}.obnum{display:inline-grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--c1);color:#fff;font-weight:900;font-size:20px}.obcell.yes .obnum{background:#1d7f55}
+.obrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.obbig{flex:1;min-width:200px;background:#f6f4f1;color:#121417;border:1.5px solid transparent;border-radius:18px;padding:17px 20px;font-size:19px;outline:none}.obbig:focus{border-color:var(--c1);background:#fff}.obdollar{font-size:30px;font-weight:900}
+.obx .err{color:#b42318;background:#fdecea;border-radius:12px;padding:8px 12px;display:inline-block;margin:10px 0 0}.obx .err:empty{display:none}
+.obdrop{display:grid;place-items:center;min-height:44vh;border:2.5px dashed rgba(217,84,26,.45);border-radius:36px;background:#fff;cursor:pointer;transition:.2s;text-align:center}.obdrop:hover,.obdrop.over{background:#fff6f0;border-color:var(--c1);transform:scale(1.01)}.obdrop.busy{pointer-events:none;opacity:.6}
+.obdropin b{display:block;font-size:clamp(28px,3.4vw,46px);letter-spacing:-.03em;font-weight:900}.obdropin small{font-size:18px;color:#6b7280}.obarrow{display:inline-grid;place-items:center;width:84px;height:84px;border-radius:50%;background:var(--c1);color:#fff;font-size:44px;font-weight:900;margin-bottom:16px;animation:bob 1.4s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-10px)}}
+.obload{display:flex;align-items:center;gap:12px;font-size:21px;font-weight:700;margin:22px 0}.obload .swap{animation:obIn .4s both}
+.obhero{display:grid;grid-template-columns:auto 1fr;gap:clamp(24px,4vw,56px);align-items:center;margin:0 0 30px}.obring{position:relative;width:clamp(170px,18vw,240px);aspect-ratio:1}.obring svg{width:100%;height:100%;transform:rotate(-90deg)}.obring .trk{fill:none;stroke:rgba(18,20,23,.07);stroke-width:11}.obring .val{fill:none;stroke:var(--c1);stroke-width:11;stroke-linecap:round;transition:stroke-dashoffset 1.2s cubic-bezier(.2,.9,.25,1)}.obring.good .val{stroke:#1d7f55}
+.obringin{position:absolute;inset:0;display:grid;place-content:center;text-align:center}.obringin b{font-size:clamp(54px,6vw,84px);font-weight:900;letter-spacing:-.05em;line-height:1}.obringin small{font-size:16px;color:#6b7280}
+.obflags{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 36px}.obflags .oblbl{margin:0 8px 0 0;color:#1d7f55}.obflag{background:#eaf6ef;color:#14532d;border-radius:999px;padding:10px 18px;font-weight:800;font-size:16.5px}
+.obfixhead{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;margin:0 0 14px}.obh2{font-size:clamp(28px,3vw,40px);font-weight:900;letter-spacing:-.04em;margin:0}.obcount{background:rgba(18,20,23,.06);border-radius:999px;padding:4px 12px;font-weight:800;font-size:15px}
+.obfix{padding:clamp(22px,3vw,36px);max-width:1200px;animation:obIn .45s both}.obfix .pri{display:inline-block;background:#fdeee6;color:var(--c1);font-weight:900;font-size:13px;text-transform:uppercase;letter-spacing:.08em;padding:5px 12px;border-radius:999px}.obfix h3{font-size:clamp(24px,2.6vw,34px);letter-spacing:-.03em;margin:14px 0 6px}.obfix>p{font-size:18px;color:#4b5563;margin:0 0 18px}
+.obdiff{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 20px}.obdiff>div{border-radius:18px;padding:16px 18px}.obdiff small{display:block;font-size:12.5px;font-weight:900;text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px;color:#6b7280}.obdiff p{margin:0;font-size:17.5px;line-height:1.45}.obdiff .was{background:#f6f4f1}.obdiff .was p{text-decoration:line-through;color:#6b7280}.obdiff .now{background:#eaf6ef}.obdiff .now small{color:#1d7f55}
+.obfix.out{animation:fly .3s ease-in forwards}.obfix.out.left{animation-name:flyl}@keyframes fly{to{transform:translateX(110%) rotate(8deg);opacity:0}}@keyframes flyl{to{transform:translateX(-110%) rotate(-8deg);opacity:0}}
+.obtopics{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 30px}.obtopics span{font-size:14px;font-weight:800;padding:6px 12px;border-radius:999px;background:rgba(18,20,23,.05);color:#6b7280}.obtopics span.y{background:var(--c1);color:#fff}
+.obreact{font-size:clamp(18px,1.8vw,23px);color:#4b5563;margin:0 0 12px;max-width:1100px;font-weight:600}.obq{font-size:clamp(34px,4.8vw,70px);line-height:1.02;letter-spacing:-.045em;font-weight:900;margin:0 0 30px;max-width:1300px;animation:obIn .5s both}
+.obchips{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 22px}.obchips button{background:#fff;border:1.5px solid rgba(18,20,23,.12);color:#121417;border-radius:999px;padding:14px 24px;font-size:18.5px;font-weight:800;cursor:pointer;transition:.15s;box-shadow:0 4px 14px rgba(18,20,23,.04)}.obchips button:hover{background:var(--c1);border-color:var(--c1);color:#fff;transform:translateY(-2px) scale(1.04)}
+.obinput{display:flex;align-items:flex-end;gap:8px;background:#fff;border:1px solid rgba(18,20,23,.08);border-radius:28px;padding:8px;max-width:1100px;box-shadow:0 12px 32px rgba(18,20,23,.07)}.obans{flex:1;border:0;outline:none;resize:none;font:inherit;font-size:20px;color:#121417;padding:13px 14px;background:transparent;max-height:200px}
+.obmic,.obsend{flex:none;width:54px;height:54px;border-radius:50%;border:0;cursor:pointer;display:grid;place-items:center}.obmic{background:#f3f1ee;color:#121417}.obmic.on{background:#ef4444;color:#fff;animation:pulse 1s infinite}.obsend{background:#121417;color:#fff;font-size:24px;font-weight:900}
+.obtyping{display:flex;gap:8px;margin:6px 0 0}.obtyping i{width:14px;height:14px;border-radius:50%;background:var(--c1);animation:bob 1s infinite}.obtyping i:nth-child(2){animation-delay:.15s}.obtyping i:nth-child(3){animation-delay:.3s}
+.obquote{font-size:clamp(20px,2.2vw,28px);font-weight:600;line-height:1.35;border-left:5px solid var(--c1);padding:4px 0 4px 22px;margin:0 0 34px;max-width:1200px}
+.obtitles{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 28px}.obtitles .oblbl{margin:0 8px 0 0}.obtt{display:inline-flex;align-items:center;gap:2px;background:#fff;border:1px solid rgba(18,20,23,.08);border-radius:999px;padding:10px 8px 10px 18px;font-weight:800;font-size:17.5px;box-shadow:0 4px 14px rgba(18,20,23,.05)}
+.obadd{background:transparent;border:1.5px dashed rgba(18,20,23,.2);color:#121417;border-radius:999px;padding:10px 16px;font-size:16px;font-weight:600;outline:none;min-width:220px}.obadd::placeholder{color:#8a8f98}.obadd:focus{border-color:var(--c1);border-style:solid;background:#fff}
+.obcols{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:0 0 24px}.obcol{padding:22px}.obcol h3{display:flex;justify-content:space-between;align-items:center;font-size:24px;letter-spacing:-.03em;margin:0 0 14px}.obcol h3 span{font-size:15px;background:rgba(18,20,23,.06);border-radius:999px;padding:2px 11px}
+.obitems{display:flex;flex-direction:column;gap:8px;margin:0 0 12px}.obitem{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#faf8f6;border-radius:14px;padding:11px 10px 11px 14px;font-weight:700;font-size:16px;border-left:5px solid #121417}.obcol.no .obitem{border-left-color:#ef4444}.obcol.yes .obitem{border-left-color:#1d7f55}.obcol .obadd{width:100%;min-width:0;border-radius:14px}
+.obx .x{border:0;background:none;color:inherit;opacity:.45;font-size:22px;line-height:1;cursor:pointer;padding:0 6px}.obx .x:hover{opacity:1;color:#ef4444}
+.obbasics{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.obbasics small{display:block;font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:#6b7280;margin:0 0 6px}.obsel{width:100%;background:#fff;color:#121417;border:1px solid rgba(18,20,23,.12);border-radius:14px;padding:14px;font-size:17px;outline:none}.obsel:focus{border-color:var(--c1)}
+.obsheet{position:fixed;inset:0;z-index:60;background:rgba(18,20,23,.35);backdrop-filter:blur(6px);display:grid;place-items:center;padding:16px;animation:fade .2s}@keyframes fade{from{opacity:0}}
+.obpanel{background:#fff;color:#121417;border-radius:30px;padding:28px;width:min(660px,100%);max-height:86vh;overflow:auto;box-shadow:0 30px 80px rgba(0,0,0,.25);animation:pop .4s cubic-bezier(.2,1.4,.4,1)}@keyframes pop{from{opacity:0;transform:translateY(40px) scale(.9)}}
+.obph{display:flex;justify-content:space-between;align-items:center;margin:0 0 14px}.obph b{font-size:26px;letter-spacing:-.03em}.obph .x{border:0;background:#f3f1ee;width:38px;height:38px;border-radius:50%;font-size:22px;cursor:pointer;opacity:1}
+.obpanel .obgo{margin-top:14px}.obol{padding-left:24px;margin:0;font-size:18px;line-height:1.5}.obol li{margin:0 0 12px}.obol a{color:#d9541a;font-weight:700}.obqa{padding:12px 0;border-bottom:1px solid #eee}.obqa small{color:#6b7280;font-size:14.5px}.obqa p{margin:4px 0 0;font-weight:600}
+.obstage.still,.still .stag>*,.still .obq,.still .obhuge{animation:none}
+.confetti{position:fixed;inset:0;z-index:70;pointer-events:none}
+@media (max-width:900px){.obtiles{grid-template-columns:1fr 1fr}.obcols{grid-template-columns:1fr}.obbasics{grid-template-columns:1fr 1fr}.obgrid2{grid-template-columns:1fr}.obdiff{grid-template-columns:1fr}.obhero{grid-template-columns:1fr}.obbars{display:none}}
 .cbk{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin:10px 0 0;font-size:16px}.cbk .lv{font-weight:800}.cbk .lv.high{color:var(--green)}.cbk .lv.medium{color:var(--amber)}.cbk .lv.low{color:var(--red)}.cbk .w{color:var(--muted)}
 .pill.apply{background:var(--green-wash);color:var(--green)}.pill.maybe{background:rgba(168,98,7,.1);color:var(--amber)}.pill.skip{background:var(--red-wash);color:var(--red)}
 .list{border-top:1px solid var(--line)}
@@ -317,166 +350,145 @@ function resumeView(){var d=S.data,box=el("div"),md=d.settings.resume||"";
   box.appendChild(el("details",{},[el("summary",{text:"How the editor format works"}),el("p",{class:"note",html:"<b># Name</b> on the first line, your contact line under it, then a <b>**bold headline**</b>. Sections start with <b>## </b>, companies with <b>### </b>, job titles look like <b>**Title** - (Jan 2022 - Present)</b>, and bullets start with <b>- </b>. Skills are lines like <b>**Tools:** Excel, SQL</b>."})]));
   return box}
 
-// ---------- guided setup: key, resume, review, interview, job screen ----------
-var OB_STEPS=[["welcome","Welcome"],["key","Connect Claude"],["resume","Your resume"],["review","Recruiter review"],["interview","Quick interview"],["screen","Your job screen"]];
-var OB_TOPICS={direction:"What you want next",level:"Level",location:"Where you'll work",pay:"Pay",dealbreakers:"Deal-breakers",preferences:"What you'd love",practical:"Practical details",history:"What's worked so far"};
-function obStep(){var d=S.data,s=d.settings;if(S.obForce)return S.obForce;var k=read("ay-ob-step");
-  if(k&&OB_STEPS.some(function(x){return x[0]===k}))return k;return "welcome"}
-function obGo(step){S.obForce=null;store("ay-ob-step",step);S.obStepNow=step;render();window.scrollTo(0,0)}
-function obNav(box,step){var i=OB_STEPS.findIndex(function(x){return x[0]===step});
-  box.appendChild(el("div",{class:"obnav"},OB_STEPS.map(function(x,k){return el("span",{class:"obdot"+(k<i?" done":k===i?" on":"")},[el("i",{text:k<i?"✓":String(k+1)}),el("b",{text:x[1]})])})))}
-function onboardView(){var d=S.data,s=d.settings,step=S.obStepNow||obStep(),box=el("div",{class:"ob"});
-  if(step!=="welcome"&&step!=="done")obNav(box,step);
-  ({welcome:obWelcome,key:obKey,resume:obResume,review:obReview,interview:obInterview,screen:obScreen,done:obDone}[step]||obWelcome)(box,d,s);
-  if(step!=="done")box.appendChild(el("p",{class:"obskip"},[el("button",{class:"linkish",text:"Skip setup for now",onclick:function(){S.obSkip=true;S.obForce=null;S.obStepNow=null;render()}})]));
-  return box}
+// ---------- guided setup: full-screen story flow ----------
+var OB_STEPS=[["welcome","Welcome"],["key","Connect"],["resume","Resume"],["review","Review"],["interview","Interview"],["screen","Filter"]];
+var OB_TOPICS={direction:"Direction",level:"Level",location:"Location",pay:"Pay",dealbreakers:"Deal-breakers",preferences:"Preferences",practical:"Logistics",history:"Track record"};
+var MIC='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>';
+function obStep(){if(S.obForce)return S.obForce;var k=read("ay-ob-step");return k&&OB_STEPS.concat([["done"]]).some(function(x){return x[0]===k})?k:"welcome"}
+function obGo(step){S.obForce=null;store("ay-ob-step",step);S.obStepNow=step;S.obW=0;S.fixI=0;render();var x=document.querySelector(".obx");if(x)x.scrollTop=0}
+function obRe(){var o=document.querySelector(".obx"),y=o?o.scrollTop:0;S.obStill=true;render();S.obStill=false;o=document.querySelector(".obx");if(o)o.scrollTop=y}
+function obLeave(){S.obSkip=true;S.obForce=null;S.obStepNow=null;clearTimeout(S.obT);render()}
+function onboardView(){var d=S.data,s=d.settings,step=S.obStepNow||obStep(),i=OB_STEPS.findIndex(function(x){return x[0]===step});clearTimeout(S.obT);
+  var x=el("div",{class:"obx"});
+  x.appendChild(el("div",{class:"obtop"},[el("div",{class:"brand obbrand"},["Apply Y",el("img",{src:"mark.svg",alt:"o"}),"urself"]),
+    el("div",{class:"obbars"},OB_STEPS.map(function(t,k){return el("i",{class:step==="done"||k<i?"done":k===i?"on":""})})),
+    step==="done"?null:el("button",{class:"obclose",text:"Skip for now",onclick:obLeave})]));
+  var st=el("div",{class:"obstage"+(S.obStill?" still":"")});x.appendChild(st);
+  ({welcome:obWelcome,key:obKey,resume:obResume,review:obReview,interview:obInterview,screen:obScreen,done:obDone}[step]||obWelcome)(st,d,s);
+  return x}
+function big(t,hl){var h=el("h1",{class:"obhuge"});String(t).split("|").forEach(function(p,k){h.appendChild(k%2?el("span",{class:"hl",text:p}):document.createTextNode(p))});return h}
+function sub(t){return el("p",{class:"obsub",text:t})}
+function stepLbl(n){return el("p",{class:"oblbl",text:"Step "+n+" of 5"})}
+function goBtn(t,fn,dis){return el("button",{class:"obgo",text:t,disabled:dis||null,onclick:fn})}
+function sheet(title,kids){var bg=el("div",{class:"obsheet",onclick:function(e){if(e.target===bg)bg.remove()}});
+  bg.appendChild(el("div",{class:"obpanel"},[el("div",{class:"obph"},[el("b",{text:title}),el("button",{class:"x",text:"×",title:"Close",onclick:function(){bg.remove()}})])].concat(kids)));document.body.appendChild(bg);return bg}
+function confetti(){var c=el("canvas",{class:"confetti"});document.body.appendChild(c);var W=c.width=innerWidth,H=c.height=innerHeight,g=c.getContext("2d"),cols=["#d9541a","#f2a33a","#121417","#1d7f55","#f6c9b3"],P=[];
+  for(var k=0;k<140;k++)P.push({x:W/2+(Math.random()-.5)*200,y:H*.35,vx:(Math.random()-.5)*16,vy:-Math.random()*16-4,r:Math.random()*Math.PI,s:6+Math.random()*7,c:cols[k%cols.length]});
+  var t0=performance.now();(function f(t){g.clearRect(0,0,W,H);P.forEach(function(p){p.vy+=.45;p.x+=p.vx;p.y+=p.vy;p.r+=.2;g.save();g.translate(p.x,p.y);g.rotate(p.r);g.fillStyle=p.c;g.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);g.restore()});if(t-t0<1800)requestAnimationFrame(f);else c.remove()})(t0)}
+function loader(lines){var p=el("p",{class:"obload"},[el("span",{class:"spin"}),el("span",{text:lines[0]})]),k=0;var iv=setInterval(function(){if(!document.body.contains(p))return clearInterval(iv);k=(k+1)%lines.length;var t=p.lastChild;t.classList.remove("swap");void t.offsetWidth;t.textContent=lines[k];t.classList.add("swap")},2200);return p}
 
-function obWelcome(box,d){
-  box.appendChild(el("h1",{class:"obh",text:"Let's find jobs that call you back"}));
-  box.appendChild(el("p",{class:"oblede",text:"Most applications go nowhere for one of two reasons: they go to jobs that were never a real match, or the resume doesn't read like one. Apply Yourself fixes both. Setup takes about ten minutes, and you only do it once."}));
-  var cards=[["1","Connect Claude","Claude is the AI that reads postings and writes for you. It runs on your own Anthropic account, so you pay only for what you use, usually a few cents a job."],
-    ["2","Upload your resume","Claude reads it the way a recruiter would and shows you what to fix first, with rewrites you can accept in one tap."],
-    ["3","A quick interview","About eight questions on what you want and what you won't take. Tap an answer, type, or just say it."],
-    ["4","Your job screen","Your answers become the rules every job is checked against. You spend your time on jobs likely to reach back out, and skip the rest."]];
-  box.appendChild(el("div",{class:"obcards"},cards.map(function(c){return el("div",{class:"obcard"},[el("span",{class:"obn",text:c[0]}),el("b",{text:c[1]}),el("p",{text:c[2]})])})));
-  box.appendChild(el("div",{class:"acts"},[el("button",{class:"btn go lg",text:"Let's start",onclick:function(){obGo(d.ws.hasKey&&(d.credit||{}).loads&&d.credit.loads.length?"resume":"key")}})]))}
+function obWelcome(st,d){var w=S.obW||0,next=function(){if(w<2){S.obW=w+1;render()}};
+  var slides=[[big("Applying and |hearing nothing?|"),sub("Apply Yourself points you at jobs that respond.")],[big("Apply where you'll |get a callback.|"),sub("Every posting is screened against your goals before you spend time on it.")]];
+  if(w<2){st.classList.add("tap");st.addEventListener("click",next);slides[w].forEach(function(n){st.appendChild(n)});st.appendChild(el("div",{class:"obdots"},[0,1,2].map(function(k){return el("i",{class:k===w?"on":""})})));st.appendChild(el("p",{class:"obhint",text:"Tap to continue"}));S.obT=setTimeout(next,3800);return}
+  st.appendChild(big("4 steps. |About 10 minutes.|"));
+  st.appendChild(el("div",{class:"obtiles stag"},[["Connect Claude","Runs on your own account"],["Upload your resume","Get a recruiter's review"],["Quick interview","Tell us what you're looking for"],["Your job filter","Skip the poor fits"]].map(function(t,k){return el("div",{class:"obtile"},[el("span",{class:"n",text:String(k+1)}),el("b",{text:t[0]}),el("small",{text:t[1]})])})));
+  st.appendChild(goBtn("Let's go",function(){var c=d.credit||{};obGo(d.ws.hasKey&&c.loads&&c.loads.length?"resume":"key")}))}
 
-function obKey(box,d){var c=d.credit||{},hasC=!!(c.loads&&c.loads.length);
-  box.appendChild(el("h1",{class:"obh",text:"Connect Claude"}));
-  box.appendChild(el("p",{class:"oblede",text:"Apply Yourself uses Claude to read postings, judge fit and write. It runs on your own Anthropic account: no subscription to us, no markup, and your usage stays yours."}));
-  box.appendChild(el("ol",{class:"obsteps"},[
-    el("li",{html:"Go to <a href='https://console.anthropic.com' target='_blank' rel='noopener'>console.anthropic.com</a> and sign in, or create a free account."}),
-    el("li",{html:"Open <a href='https://console.anthropic.com/settings/billing' target='_blank' rel='noopener'>Billing</a> and add credit. <b>$10 is a good start.</b> A fit check, a tailored resume and a cover letter together cost roughly 20 cents, so $10 covers about 50 jobs."}),
-    el("li",{html:"Optional but smart: under <a href='https://console.anthropic.com/settings/limits' target='_blank' rel='noopener'>Limits</a>, set a monthly spend limit so there are never surprises."}),
-    el("li",{html:"Open <a href='https://console.anthropic.com/settings/keys' target='_blank' rel='noopener'>API keys</a>, click <b>Create key</b>, name it Apply Yourself, and copy it. It starts with sk-ant."})]));
-  var k=el("input",{class:"in",type:"password",placeholder:d.ws.hasKey?"Connected. Paste a new key to replace it":"Paste your key, sk-ant-...",autocomplete:"off"}),er=el("p",{class:"err"});
-  box.appendChild(el("div",{class:"obfield"},[el("label",{class:"f",text:"Your Claude API key"}),el("div",{class:"crow"},[k,el("button",{class:"btn "+(d.ws.hasKey?"":"go"),text:d.ws.hasKey?"Replace":"Connect",onclick:function(e){er.textContent="";var done=busy(e.currentTarget,"Checking with Anthropic");api("PUT","/api/r/key",{key:k.value.trim()}).then(function(){done();toast("Connected");load()},function(x){done();er.textContent=x.msg||"That key didn't work."})}})]),
-    d.ws.hasKey?el("p",{class:"ok",text:"✓ Connected, ending "+(d.ws.keyLast4||"••••")+". It's stored encrypted and never shown again."}):null,er]));
-  var a=el("input",{class:"in",type:"number",min:"1",step:"1",placeholder:"Like 10",value:hasC?String(c.loaded):null});
-  box.appendChild(el("div",{class:"obfield"},[el("label",{class:"f",text:"How much credit did you add?"}),el("p",{class:"hint",text:"Anthropic doesn't share your balance with apps, so tell us what you put in. Apply Yourself subtracts what it spends and warns you before you run low."}),
-    el("div",{class:"crow"},[el("span",{text:"$"}),a,el("button",{class:"btn",text:hasC?"Update":"Save",onclick:function(){if(!(Number(a.value)>0))return toast("Enter the dollar amount, like 10");api("PUT","/api/r/credit",{set:Number(a.value)}).then(function(x){S.data.credit=x.credit;toast("Saved");render()},fail)}})]),
-    hasC?el("p",{class:"ok",text:"✓ Tracking $"+Number(c.loaded).toFixed(2)+". You can add top-ups any time in Settings."}):null]));
-  var ready=d.ws.hasKey&&hasC;
-  box.appendChild(el("div",{class:"acts"},[el("button",{class:"btn go lg",text:"Next: your resume",disabled:!ready||null,onclick:function(){obGo("resume")}}),ready?null:el("span",{class:"hint",text:"Connect your key and enter your credit to continue."})]))}
+function obKey(st,d){var c=d.credit||{},hasC=!!(c.loads&&c.loads.length),ready=d.ws.hasKey&&hasC;
+  st.appendChild(stepLbl(1));st.appendChild(big("Connect |Claude.|"));st.appendChild(sub("Apply Yourself runs on your own Claude account. A typical job costs about 20 cents."));
+  var how=el("button",{class:"oblink",text:"How do I get a key?",onclick:function(){sheet("Get your Claude key",[el("ol",{class:"obol"},[
+    el("li",{html:"Sign in at <a href='https://console.anthropic.com' target='_blank' rel='noopener'>console.anthropic.com</a>"}),
+    el("li",{html:"<a href='https://console.anthropic.com/settings/billing' target='_blank' rel='noopener'>Billing</a>: add $10. That's about 50 jobs."}),
+    el("li",{html:"<a href='https://console.anthropic.com/settings/limits' target='_blank' rel='noopener'>Limits</a>: set a monthly cap so there are no surprises"}),
+    el("li",{html:"<a href='https://console.anthropic.com/settings/keys' target='_blank' rel='noopener'>API keys</a>: Create key, copy it"})]),
+    el("a",{class:"obgo",href:"https://console.anthropic.com/settings/keys",target:"_blank",rel:"noopener",text:"Open Anthropic"})])}});
+  var k=el("input",{class:"obbig",type:"password",placeholder:d.ws.hasKey?"Connected. Paste a new key to replace it":"Paste your key: sk-ant-...",autocomplete:"off"}),er=el("p",{class:"err"});
+  st.appendChild(el("div",{class:"obgrid2 stag"},[
+    el("div",{class:"obcell"+(d.ws.hasKey?" yes":"")},[el("span",{class:"obnum",text:d.ws.hasKey?"✓":"1"}),el("b",{text:d.ws.hasKey?"Key connected":"Your Claude key"}),el("div",{class:"obrow"},[k,el("button",{class:"obgo sm",text:d.ws.hasKey?"Replace":"Connect",onclick:function(e){er.textContent="";var done=busy(e.currentTarget,"Checking");api("PUT","/api/r/key",{key:k.value.trim()}).then(function(){done();confetti();load()},function(x){done();er.textContent=x.msg||"That key didn't work."})}})]),how,er]),
+    el("div",{class:"obcell"+(hasC?" yes":"")},[el("span",{class:"obnum",text:hasC?"✓":"2"}),el("b",{text:hasC?"Tracking $"+Number(c.loaded).toFixed(2):"How much credit did you add?"}),
+      (function(){var a=el("input",{class:"obbig",type:"number",min:"1",placeholder:"10",value:hasC?String(c.loaded):null});return el("div",{class:"obrow"},[el("span",{class:"obdollar",text:"$"}),a,el("button",{class:"obgo sm",text:hasC?"Update":"Save",onclick:function(){if(!(Number(a.value)>0))return toast("Enter a dollar amount, like 10");api("PUT","/api/r/credit",{set:Number(a.value)}).then(function(x){S.data.credit=x.credit;render()},fail)}})])})(),
+      el("small",{class:"obfine",text:"We count what we spend and warn you before you run low."})])]));
+  st.appendChild(goBtn(ready?"Next":"Finish both to continue",function(){obGo("resume")},!ready))}
 
-function obResume(box,d,s){var has=(s.resume||"").length>300,er=el("p",{class:"err"});
-  box.appendChild(el("h1",{class:"obh",text:"Upload your resume"}));
-  box.appendChild(el("p",{class:"oblede",text:"This is your source of truth. Every tailored resume and letter starts here, and Apply Yourself only rewords and reorders what's true in it. Upload the version you'd send today."}));
-  var status=el("p",{class:"obstatus"});
-  var go=function(payload){er.textContent="";status.innerHTML='<span class="spin"></span> Reading your resume...';
-    api("POST","/api/r/resume/import",payload).then(function(){status.innerHTML='<span class="spin"></span> Reviewing it the way a recruiter would. About 30 seconds.';
-      return api("POST","/api/r/resume/review")}).then(function(){status.textContent="";return load()}).then(function(){obGo("review")},function(e){status.textContent="";er.textContent=e.msg||"That didn't work. Try again, or paste the text instead."})};
-  var file=el("input",{type:"file",accept:".pdf,.docx,.txt,application/pdf",style:"display:none",onchange:function(){var f=file.files[0];if(!f)return;
-    if(f.size>6e6){er.textContent="That file is over 6 MB. Try a smaller PDF.";return}
+function obResume(st,d,s){var has=(s.resume||"").length>300,er=el("p",{class:"err"}),slot=el("div");
+  st.appendChild(stepLbl(2));st.appendChild(big("Upload your |resume.|"));st.appendChild(sub("PDF or Word. Everything we write is based on it."));
+  var go=function(payload){er.textContent="";slot.textContent="";drop.classList.add("busy");slot.appendChild(loader(["Reading it...","Thinking like a recruiter...","Finding your best lines...","Spotting what's holding you back..."]));
+    api("POST","/api/r/resume/import",payload).then(function(){return api("POST","/api/r/resume/review")}).then(function(){return load()}).then(function(){confetti();obGo("review")},function(e){slot.textContent="";drop.classList.remove("busy");er.textContent=e.msg||"That didn't work. Try again, or paste it."})};
+  var file=el("input",{type:"file",accept:".pdf,.docx,.txt,application/pdf",style:"display:none",onchange:function(){var f=file.files[0];if(!f)return;if(f.size>6e6){er.textContent="Over 6 MB. Try a smaller PDF.";return}
     var n=f.name.toLowerCase(),rd=new FileReader();
     if(/\.pdf$/.test(n)||f.type==="application/pdf"){rd.onload=function(){go({pdf:String(rd.result)})};rd.readAsDataURL(f)}
-    else if(/\.docx$/.test(n)){status.innerHTML='<span class="spin"></span> Opening your Word file...';loadMammoth().then(function(){rd.onload=function(){window.mammoth.extractRawText({arrayBuffer:rd.result}).then(function(r){go({text:r.value})},function(){status.textContent="";er.textContent="Couldn't open that Word file. Save it as a PDF and try again."})};rd.readAsArrayBuffer(f)},function(){status.textContent="";er.textContent="Couldn't open Word files right now. Upload a PDF instead."})}
+    else if(/\.docx$/.test(n)){loadMammoth().then(function(){rd.onload=function(){window.mammoth.extractRawText({arrayBuffer:rd.result}).then(function(r){go({text:r.value})},function(){er.textContent="Couldn't open that Word file. Try a PDF."})};rd.readAsArrayBuffer(f)},function(){er.textContent="Couldn't open Word files right now. Try a PDF."})}
     else{rd.onload=function(){go({text:String(rd.result)})};rd.readAsText(f)}}});
-  var drop=el("label",{class:"drop"},[file,el("b",{text:has?"Upload a different resume":"Choose your resume"}),el("span",{text:"PDF or Word. You can also drop the file here."})]);
-  drop.addEventListener("dragover",function(e){e.preventDefault();drop.classList.add("over")});drop.addEventListener("dragleave",function(){drop.classList.remove("over")});
-  drop.addEventListener("drop",function(e){e.preventDefault();drop.classList.remove("over");if(e.dataTransfer.files[0]){var dt=new DataTransfer();dt.items.add(e.dataTransfer.files[0]);file.files=dt.files;file.onchange&&file.onchange();file.dispatchEvent(new Event("change"))}});
-  if(has)box.appendChild(el("div",{class:"obhave"},[el("p",{text:"✓ Your resume is in. Review it as it is, or upload a newer version."}),el("button",{class:"btn go",text:s.review?"See the review":"Review my resume",onclick:function(e){if(s.review)return obGo("review");var done=busy(e.currentTarget,"Reviewing, about 30 seconds");api("POST","/api/r/resume/review").then(function(){done();return load()}).then(function(){obGo("review")},function(x){done();fail(x)})}})]));
-  box.appendChild(drop);box.appendChild(status);
-  var raw=el("textarea",{class:"in",placeholder:"Paste everything from your name down to education.",style:"min-height:160px"});
-  box.appendChild(el("details",{},[el("summary",{text:"Or paste it as text"}),raw,el("div",{class:"acts"},[el("button",{class:"btn",text:"Use this text",onclick:function(){go({text:raw.value})}})])]));
-  box.appendChild(er);
-  box.appendChild(el("div",{class:"acts"},[el("button",{class:"btn",text:"Back",onclick:function(){obGo("key")}})]))}
+  var drop=el("label",{class:"obdrop"},[file,el("div",{class:"obdropin"},[el("span",{class:"obarrow",text:"↑"}),el("b",{text:has?"Drop a newer version":"Drop your file here"}),el("small",{text:"or tap to pick a file"})])]);
+  ["dragenter","dragover"].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.add("over")})});drop.addEventListener("dragleave",function(){drop.classList.remove("over")});
+  drop.addEventListener("drop",function(e){e.preventDefault();drop.classList.remove("over");var f=e.dataTransfer.files[0];if(f){var dt=new DataTransfer();dt.items.add(f);file.files=dt.files;file.dispatchEvent(new Event("change"))}});
+  st.appendChild(drop);st.appendChild(slot);st.appendChild(er);
+  st.appendChild(el("div",{class:"obfoot"},[el("button",{class:"oblink",text:"Paste it instead",onclick:function(){var ta=el("textarea",{class:"in",style:"min-height:260px",placeholder:"Everything from your name down to education"});var b=sheet("Paste your resume",[ta,el("button",{class:"obgo",text:"Use this",onclick:function(){b.remove();go({text:ta.value})}})])}}),
+    has?el("button",{class:"oblink",text:s.review?"Keep my current one":"Review my current one",onclick:function(e){if(s.review)return obGo("review");go(null)}}):null,el("button",{class:"oblink",text:"Back",onclick:function(){obGo("key")}})]));
+  if(has&&!s.review){var orig=go;go=function(p){if(p)return orig(p);er.textContent="";slot.appendChild(loader(["Thinking like a recruiter...","Finding your best lines..."]));api("POST","/api/r/resume/review").then(function(){return load()}).then(function(){obGo("review")},function(e){slot.textContent="";er.textContent=e.msg||"That didn't work."})}}}
 var MAMMOTH=null;function loadMammoth(){if(window.mammoth)return Promise.resolve();if(MAMMOTH)return MAMMOTH;MAMMOTH=new Promise(function(ok,no){var t=document.createElement("script");t.src="https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js";t.onload=ok;t.onerror=function(){MAMMOTH=null;no()};document.head.appendChild(t)});return MAMMOTH}
 
-function obReview(box,d,s){var r=s.review;
-  box.appendChild(el("h1",{class:"obh",text:"Here's how a recruiter sees it"}));
-  if(!r){box.appendChild(el("p",{class:"oblede",text:"Your resume hasn't been reviewed yet."}));var b=el("button",{class:"btn go",text:"Review my resume",onclick:function(){var done=busy(b,"Reviewing, about 30 seconds");api("POST","/api/r/resume/review").then(function(){done();load()},function(x){done();fail(x)})}});box.appendChild(el("div",{class:"acts"},[b]));return}
-  var tone=r.score>=80?"good":r.score>=60?"mid":"low";
-  box.appendChild(el("div",{class:"obscore"},[el("div",{class:"ring "+tone},[el("b",{text:String(r.score)}),el("small",{text:"of 100"})]),
-    el("div",{},[el("p",{class:"obreads",html:"Reads as <b>"+esc(r.readsAs)+"</b>, about "+r.years+" year"+(r.years===1?"":"s")+" of experience"}),el("p",{class:"obverdict",text:r.verdict})])]));
-  if((r.strengths||[]).length){box.appendChild(el("h2",{text:"What's working"}));box.appendChild(el("ul",{class:"oblist good"},r.strengths.map(function(x){return el("li",{},[el("b",{text:x.title}),el("span",{text:x.detail})])})))}
-  var md=s.resume||"",fixes=(r.fixes||[]);
-  if(fixes.length){box.appendChild(el("h2",{},["Fix these first",el("span",{class:"hsub",text:"Most important at the top"})]));
-    fixes.forEach(function(f,i){var can=f.find&&f.replace&&md.indexOf(f.find)>=0,used=f.replace&&f.find&&md.indexOf(f.replace)>=0&&md.indexOf(f.find)<0;
-      var card=el("div",{class:"fix"},[el("div",{class:"fixh"},[el("span",{class:"pr "+f.priority,text:f.priority==="high"?"Fix first":f.priority==="medium"?"Worth it":"Polish"}),el("b",{text:f.title})]),el("p",{class:"why",text:f.why})]);
-      if(f.find&&f.replace){card.appendChild(el("div",{class:"diff"},[el("p",{class:"was",text:f.find}),el("p",{class:"now",text:f.replace})]));
-        card.appendChild(el("div",{class:"acts"},used?[el("span",{class:"ok",text:"✓ Using this rewrite"})]:can?[el("button",{class:"btn sm go",text:"Use this rewrite",onclick:function(e){var nm=S.data.settings.resume.split(f.find).join(f.replace),done=busy(e.currentTarget,"Saving");api("PUT","/api/r/settings",{resume:nm}).then(function(){done();S.data.settings.resume=nm;toast("Updated your resume");render()},function(x){done();fail(x)})}})]:[el("span",{class:"hint",text:"That line has changed since the review, so edit it in My resume."})]))}
-      box.appendChild(card)})}
-  if((r.missing||[]).length){box.appendChild(el("h2",{text:"Worth adding if it's true"}));box.appendChild(el("p",{class:"hint",text:"Recruiters for these roles look for these. If you have them, add them in My resume later, or bring them up in the interview next."}));box.appendChild(el("ul",{class:"oblist"},r.missing.map(function(x){return el("li",{text:x})})))}
-  box.appendChild(el("div",{class:"acts"},[el("button",{class:"btn",text:"Back",onclick:function(){obGo("resume")}}),el("button",{class:"btn",text:"Review again",onclick:function(e){var done=busy(e.currentTarget,"Reviewing");api("POST","/api/r/resume/review").then(function(){done();load()},function(x){done();fail(x)})}}),el("button",{class:"btn go lg",text:"Next: the interview",onclick:function(){obGo("interview")}})]))}
+function obReview(st,d,s){var r=s.review;
+  st.appendChild(stepLbl(3));
+  if(!r){st.appendChild(big("No review yet."));st.appendChild(goBtn("Back to your resume",function(){obGo("resume")}));return}
+  var tone=r.score>=80?"good":r.score>=60?"mid":"low",C=2*Math.PI*54;
+  var num=el("b",{text:"0"}),ring=el("div",{class:"obring "+tone,html:'<svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="54" class="trk"/><circle cx="60" cy="60" r="54" class="val" stroke-dasharray="'+C+'" stroke-dashoffset="'+C+'"/></svg>'});ring.appendChild(el("div",{class:"obringin"},[num,el("small",{text:"/ 100"})]));
+  st.appendChild(el("div",{class:"obhero"},[ring,el("div",{},[el("p",{class:"oblbl",text:"Recruiter's take"}),el("h1",{class:"obhuge sm",text:r.readsAs}),el("p",{class:"obsub",text:r.verdict})])]));
+  setTimeout(function(){var v=ring.querySelector(".val");if(v)v.style.strokeDashoffset=String(C*(1-r.score/100));var t0=performance.now();(function f(t){var p=Math.min(1,(t-t0)/1100);num.textContent=String(Math.round(r.score*(1-Math.pow(1-p,3))));if(p<1)requestAnimationFrame(f)})(t0)},120);
+  if((r.strengths||[]).length)st.appendChild(el("div",{class:"obflags stag"},[el("span",{class:"oblbl",text:"What's working"})].concat(r.strengths.map(function(x){return el("span",{class:"obflag",title:x.detail,text:x.title})}))));
+  var fx=r.fixes||[],i=Math.min(S.fixI||0,fx.length),md=s.resume||"";
+  st.appendChild(el("div",{class:"obfixhead"},[el("h2",{class:"obh2",text:"Suggested fixes"}),fx.length?el("span",{class:"obcount",text:i<fx.length?(i+1)+" of "+fx.length:"All "+fx.length+" done"}):null,(r.missing||[]).length?el("button",{class:"oblink",text:"What recruiters will ask",onclick:function(){sheet("Recruiters will ask about",[el("p",{class:"hint",text:"If any of these are true, add them to your resume, or mention them in the interview."}),el("ul",{class:"obol"},r.missing.map(function(m){return el("li",{text:m})}))])}}):null]));
+  if(i<fx.length){var f=fx[i],can=f.find&&f.replace&&md.indexOf(f.find)>=0,nx=function(){S.fixI=i+1;obRe()};
+    var card=el("div",{class:"obfix "+f.priority},[el("span",{class:"pri",text:f.priority==="high"?"High impact":f.priority==="medium"?"Recommended":"Polish"}),el("h3",{text:f.title}),el("p",{text:f.why})]);
+    if(f.find&&f.replace)card.appendChild(el("div",{class:"obdiff"},[el("div",{class:"was"},[el("small",{text:"Now"}),el("p",{text:f.find})]),el("div",{class:"now"},[el("small",{text:"Better"}),el("p",{text:f.replace})])]));
+    card.appendChild(el("div",{class:"obrow"},can?[el("button",{class:"obgo sm",text:"Apply fix",onclick:function(e){var nm=S.data.settings.resume.split(f.find).join(f.replace),done=busy(e.currentTarget,"Saving");api("PUT","/api/r/settings",{resume:nm}).then(function(){done();S.data.settings.resume=nm;card.classList.add("out");setTimeout(nx,260)},function(x){done();fail(x)})}}),el("button",{class:"obghost",text:"Skip",onclick:function(){card.classList.add("out","left");setTimeout(nx,260)}})]:[el("button",{class:"obgo sm",text:"Got it",onclick:function(){card.classList.add("out");setTimeout(nx,260)}})]));
+    st.appendChild(card)}
+  else if(fx.length)st.appendChild(el("p",{class:"obsub",text:"All fixes reviewed. Your resume is stronger for it."}));
+  st.appendChild(el("div",{class:"obfoot"},[goBtn("Next: quick interview",function(){obGo("interview")}),el("button",{class:"oblink",text:"Back",onclick:function(){obGo("resume")}})]))}
 
-function obInterview(box,d,s){var iv=s.interview;
-  box.appendChild(el("h1",{class:"obh",text:"Tell me what you're looking for"}));
-  box.appendChild(el("p",{class:"oblede",text:"A few quick questions so I can screen jobs the way you would. Tap an answer, type, or use the mic. Short answers are fine, and you can be blunt about what you don't want."}));
-  var send=function(payload,btn){var done=btn?busy(btn,"Thinking"):null;S.ivBusy=true;render();
-    return api("POST","/api/r/onboard/chat",payload).then(function(x){S.ivBusy=false;S.data.settings.interview=x.interview;if(done)done();render();setTimeout(function(){var e=document.querySelector(".ivin");if(e)e.focus();var l=document.querySelector(".ivlog");if(l)l.lastChild&&l.lastChild.scrollIntoView({block:"center",behavior:"smooth"})},50)},function(e){S.ivBusy=false;if(done)done();render();fail(e)})};
-  if(!iv||!iv.turns||!iv.turns.length){if(!S.ivBusy&&!S.ivStarted){S.ivStarted=true;setTimeout(function(){send({})},0)}
-    box.appendChild(el("p",{class:"obstatus",html:'<span class="spin"></span> Reading your resume to get the first question ready...'}));return}
-  var cov=iv.covered||[],answered=iv.turns.filter(function(t){return t.a&&t.a!=="-"}).length;
-  box.appendChild(el("div",{class:"ivtopics"},Object.keys(OB_TOPICS).map(function(k){return el("span",{class:"chip"+(cov.indexOf(k)>=0?" add":""),text:(cov.indexOf(k)>=0?"✓ ":"")+OB_TOPICS[k]})})));
-  var log=el("div",{class:"ivlog"});
-  iv.turns.forEach(function(t,i){var q=(t.react?t.react+" ":"")+t.q;log.appendChild(el("div",{class:"bub ai",text:q}));if(t.a&&t.a!=="-")log.appendChild(el("div",{class:"bub me",text:t.a}))});
-  if(S.ivBusy)log.appendChild(el("div",{class:"bub ai typing",html:"<i></i><i></i><i></i>"}));
-  box.appendChild(log);
-  var last=iv.turns[iv.turns.length-1];
-  if(iv.done){box.appendChild(el("div",{class:"acts"},[el("button",{class:"btn go lg",text:"Build my job screen",onclick:function(e){var done=busy(e.currentTarget,"Building your screen, about 30 seconds");api("POST","/api/r/onboard/profile").then(function(){done();return load()}).then(function(){obGo("screen")},function(x){done();fail(x)})}}),
-      el("button",{class:"btn",text:"Start the interview over",onclick:function(){if(confirm("Start over? Your answers will be cleared.")){S.ivStarted=true;send({restart:true})}}})]));return}
-  if(!S.ivBusy&&last&&!last.a){
-    if((last.chips||[]).length)box.appendChild(el("div",{class:"ivchips"},last.chips.map(function(c){return el("button",{class:"ivchip",text:c,onclick:function(){send({answer:c})}})})));
-    var ta=el("textarea",{class:"in ivin",placeholder:"Type your answer, or tap the mic",rows:"2",onkeydown:function(e){if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();if(ta.value.trim())send({answer:ta.value.trim()})}}});
-    var SR=window.SpeechRecognition||window.webkitSpeechRecognition,mic=null;
-    if(SR){mic=el("button",{class:"btn mic",title:"Say your answer",text:"🎙",onclick:function(){if(S.rec){S.rec.stop();return}var r=new SR();r.lang="en-US";r.interimResults=true;r.continuous=true;var base=ta.value?ta.value+" ":"";
-      r.onresult=function(ev){var t="";for(var k=0;k<ev.results.length;k++)t+=ev.results[k][0].transcript;ta.value=base+t};r.onend=function(){S.rec=null;mic.classList.remove("on")};r.start();S.rec=r;mic.classList.add("on")}})}
-    box.appendChild(el("div",{class:"ivbox"},[ta,mic,el("button",{class:"btn go",text:"Send",onclick:function(){if(S.rec)S.rec.stop();if(ta.value.trim())send({answer:ta.value.trim()})}})]));
-    box.appendChild(el("div",{class:"acts"},[el("button",{class:"btn",text:"Back",onclick:function(){obGo("review")}}),answered>=4?el("button",{class:"linkish",text:"That's enough, build my screen",onclick:function(){send({answer:ta.value.trim()||"That's everything.",finish:true})}}):el("span",{class:"hint",text:"Usually 7 to 10 questions."})]))}}
+function obInterview(st,d,s){var iv=s.interview;
+  var send=function(payload){S.ivBusy=true;render();return api("POST","/api/r/onboard/chat",payload).then(function(x){S.ivBusy=false;S.data.settings.interview=x.interview;render();setTimeout(function(){var e=document.querySelector(".obans");if(e)e.focus()},60)},function(e){S.ivBusy=false;render();fail(e)})};
+  st.appendChild(stepLbl(4));
+  if(!iv||!iv.turns||!iv.turns.length){if(!S.ivBusy&&!S.ivStarted){S.ivStarted=true;setTimeout(function(){send({})},0)}st.appendChild(big("Quick interview."));st.appendChild(loader(["Reading your resume...","Writing your first question..."]));return}
+  var cov=iv.covered||[],answered=iv.turns.filter(function(t){return t.a&&t.a!=="-"}).length,last=iv.turns[iv.turns.length-1];
+  st.appendChild(el("div",{class:"obtopics"},Object.keys(OB_TOPICS).map(function(k){return el("span",{class:cov.indexOf(k)>=0?"y":"",text:OB_TOPICS[k]})}).concat(answered?[el("button",{class:"oblink",text:"Your answers ("+answered+")",onclick:function(){sheet("Your answers",iv.turns.filter(function(t){return t.a&&t.a!=="-"}).map(function(t){return el("div",{class:"obqa"},[el("small",{text:t.q}),el("p",{text:t.a})])}))}})]:[])));
+  if(iv.done){st.appendChild(big("Thanks. |Let's build your job filter.|"));st.appendChild(sub(last.q));
+    st.appendChild(el("div",{class:"obfoot"},[goBtn("Build my filter",function(e){var b=e.currentTarget,done=busy(b,"Building");st.appendChild(loader(["Sorting your deal-breakers...","Picking titles that call back...","Setting your filter..."]));api("POST","/api/r/onboard/profile").then(function(){done();return load()}).then(function(){confetti();obGo("screen")},function(x){done();fail(x)})}),
+      el("button",{class:"oblink",text:"Start over",onclick:function(){if(confirm("Start the interview over?")){S.ivStarted=true;send({restart:true})}}})]));return}
+  if(last.react)st.appendChild(el("p",{class:"obreact",text:last.react}));
+  st.appendChild(el("h1",{class:"obq",text:last.q}));
+  if(S.ivBusy){st.appendChild(el("div",{class:"obtyping",html:"<i></i><i></i><i></i>"}));return}
+  if((last.chips||[]).length)st.appendChild(el("div",{class:"obchips stag"},last.chips.map(function(c){return el("button",{text:c,onclick:function(){send({answer:c})}})})));
+  var ta=el("textarea",{class:"obans",rows:"1",placeholder:"Type your answer, or use the mic",onkeydown:function(e){if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();if(ta.value.trim())send({answer:ta.value.trim()})}},oninput:function(){ta.style.height="auto";ta.style.height=ta.scrollHeight+"px"}});
+  var SR=window.SpeechRecognition||window.webkitSpeechRecognition,mic=null;
+  if(SR){mic=el("button",{class:"obmic",title:"Say it",html:MIC,onclick:function(){if(S.rec){S.rec.stop();return}var r=new SR();r.lang="en-US";r.interimResults=true;r.continuous=true;var base=ta.value?ta.value+" ":"";r.onresult=function(ev){var t="";for(var k=0;k<ev.results.length;k++)t+=ev.results[k][0].transcript;ta.value=base+t};r.onend=function(){S.rec=null;mic.classList.remove("on")};r.start();S.rec=r;mic.classList.add("on")}})}
+  st.appendChild(el("div",{class:"obinput"},[ta,mic,el("button",{class:"obsend",text:"→",title:"Send",onclick:function(){if(S.rec)S.rec.stop();if(ta.value.trim())send({answer:ta.value.trim()})}})]));
+  st.appendChild(el("div",{class:"obfoot"},[answered>=4?el("button",{class:"oblink",text:"That's everything, build my filter",onclick:function(){send({answer:ta.value.trim()||"That's everything.",finish:true})}}):el("span",{class:"obfine",text:"Usually 7 to 10 questions"}),el("button",{class:"oblink",text:"Back",onclick:function(){obGo("review")}})]))}
 
-function obScreen(box,d,s){var sr=JSON.parse(JSON.stringify(s.search||{})),rq=JSON.parse(JSON.stringify(s.requirements||{}));["targetTitles","dealBreakers","mustHaves","niceToHaves"].forEach(function(k){sr[k]=sr[k]||[]});
-  box.appendChild(el("h1",{class:"obh",text:"Your job screen"}));
-  box.appendChild(el("p",{class:"oblede",text:"Every job you paste is checked against this. Deal-breakers and must-haves skip a job automatically. Nice-to-haves move better jobs up. Change anything that's off, then save."}));
-  if(!s.search){box.appendChild(el("p",{class:"hint",text:"Finish the interview first, and your screen will be built from it."}));box.appendChild(el("div",{class:"acts"},[el("button",{class:"btn go",text:"Go to the interview",onclick:function(){obGo("interview")}})]));return}
-  if(sr.summary)box.appendChild(el("div",{class:"heard"},[el("b",{text:"Here's what I heard"}),el("p",{text:sr.summary}),sr.edge?el("p",{class:"edge",html:"<b>Your edge:</b> "+esc(sr.edge)}):null]));
-  var wrap=el("div");box.appendChild(wrap);
-  function draw(){wrap.textContent="";
-    wrap.appendChild(el("h2",{},["Titles to go after",el("span",{class:"hsub",text:"Ordered by your odds of a callback"})]));
-    var tchips=el("div",{class:"chips"},sr.targetTitles.map(function(t,i){return el("span",{class:"chip big"},[t,el("button",{class:"x",title:"Remove",text:"×",onclick:function(){sr.targetTitles.splice(i,1);draw()}})])}));
-    var tin=el("input",{class:"in",placeholder:"Add a title",onkeydown:function(e){if(e.key==="Enter"&&tin.value.trim()){sr.targetTitles.push(tin.value.trim());draw()}}});
-    wrap.appendChild(tchips);wrap.appendChild(el("div",{class:"crow"},[tin,el("button",{class:"btn sm",text:"Add",onclick:function(){if(tin.value.trim()){sr.targetTitles.push(tin.value.trim());draw()}}})]));
-    wrap.appendChild(el("h2",{text:"The basics"}));
-    var wk=el("select",{class:"in",onchange:function(){rq.work=wk.value}},[["remote","Fully remote only"],["remote_hybrid","Remote, or hybrid near me"],["local","Anything near me, including on-site"],["any","Anywhere, any setup"]].map(function(o){return el("option",{value:o[0],text:o[1],selected:rq.work===o[0]||null})}));
-    var city=el("input",{class:"in",value:rq.city||"",placeholder:"City, like Chicago",oninput:function(){rq.city=city.value}});
-    var pay=el("input",{class:"in",type:"number",min:"0",step:"1000",value:sr.salaryFloor?String(sr.salaryFloor):"",placeholder:"No minimum",oninput:function(){sr.salaryFloor=Number(pay.value)||0}});
-    var yrs=el("input",{class:"in",type:"number",min:"0",value:rq.maxYears?String(rq.maxYears):"",placeholder:"No limit",oninput:function(){rq.maxYears=Number(yrs.value)||0}});
-    var trv=el("input",{type:"checkbox",onchange:function(){rq.travel=trv.checked}});trv.checked=!!rq.travel;
-    wrap.appendChild(el("div",{class:"row2"},[el("div",{},[el("label",{class:"f",text:"Where you'll work"}),wk]),el("div",{},[el("label",{class:"f",text:"Your city"}),city])]));
-    wrap.appendChild(el("div",{class:"row2"},[el("div",{},[el("label",{class:"f",text:"Lowest yearly pay you'd take ($)"}),pay,el("p",{class:"hint",text:"Jobs that list a lower top of range are skipped. Jobs with no pay listed still pass."})]),
-      el("div",{},[el("label",{class:"f",text:"Most years of experience a job can ask for"}),yrs,el("p",{class:"hint",text:"Jobs asking for much more than you have rarely call back, so these get skipped."})])]));
-    wrap.appendChild(el("label",{class:"f",style:"display:flex;gap:8px;align-items:center;font-weight:500;color:var(--fg)"},[trv,"Regular travel is fine"]));
-    list("Deal-breakers","A job with any of these is skipped","dealBreakers","Add a deal-breaker, like: No cold calling","no");
-    list("Must-haves","A job without these is skipped","mustHaves","Add a must-have, like: Full-time, not contract","mh");
-    list("Nice-to-haves","These move a job up, but aren't required","niceToHaves","Add one, like: Healthcare or nonprofit","add")}
-  function list(title,sub,key,ph,cls){wrap.appendChild(el("h2",{},[title,el("span",{class:"hsub",text:sub})]));
-    var ul=el("ul",{class:"rules"},sr[key].map(function(x,i){return el("li",{class:cls},[el("div",{},[el("b",{text:x.label}),el("span",{text:x.rule})]),el("button",{class:"x",title:"Remove",text:"×",onclick:function(){sr[key].splice(i,1);draw()}})])}));
-    if(!sr[key].length)ul.appendChild(el("li",{class:"none",text:"None yet."}));wrap.appendChild(ul);
-    var inp=el("input",{class:"in",placeholder:ph}),add=function(){var v=inp.value.trim();if(!v)return;sr[key].push({label:v.length>40?v.slice(0,38)+"...":v,rule:v+(key==="niceToHaves"?"":". Passes when the posting doesn't say")});draw()};
-    inp.addEventListener("keydown",function(e){if(e.key==="Enter")add()});
-    wrap.appendChild(el("div",{class:"crow"},[inp,el("button",{class:"btn sm",text:"Add",onclick:add})]))}
-  draw();
-  var er=el("p",{class:"err"});box.appendChild(er);
-  box.appendChild(el("div",{class:"acts"},[el("button",{class:"btn",text:"Back to the interview",onclick:function(){obGo("interview")}}),
-    el("button",{class:"btn go lg",text:S.data.settings.onboarded?"Save my screen":"Save and finish",onclick:function(e){var done=busy(e.currentTarget,"Saving");
-      var req={work:rq.work||"any",city:rq.city||"",country:rq.country||"US",travel:!!rq.travel,maxYears:rq.maxYears||0,avoid:rq.avoid||[],notes:rq.notes||""};
-      api("PUT","/api/r/settings",{search:sr,requirements:req,onboarded:true}).then(function(){done();var first=!S.data.settings.onboarded;return load().then(function(){if(first)obGo("done");else{S.obForce=null;S.obStepNow=null;toast("Saved");S.tab="settings";render()}})},function(x){done();er.textContent=x.msg||"Couldn't save."})}})]))}
+function obScreen(st,d,s){
+  if(!S.srDraft||S.srDraftAt!==(s.search||{}).at){S.srDraft=JSON.parse(JSON.stringify(s.search||{}));S.rqDraft=JSON.parse(JSON.stringify(s.requirements||{}));S.srDraftAt=(s.search||{}).at}
+  var sr=S.srDraft,rq=S.rqDraft;["targetTitles","dealBreakers","mustHaves","niceToHaves"].forEach(function(k){sr[k]=sr[k]||[]});
+  st.appendChild(stepLbl(5));st.appendChild(big("Your |job filter.|"));
+  if(!s.search){st.appendChild(sub("Finish the interview first, and we'll build it from your answers."));st.appendChild(goBtn("Go to the interview",function(){obGo("interview")}));return}
+  st.appendChild(sub("Every job is checked against this. Remove anything that doesn't fit."));
+  if(sr.summary)st.appendChild(el("blockquote",{class:"obquote",text:sr.summary}));
+  var rm=function(k,i){sr[k].splice(i,1);obRe()},addTo=function(k,v){v=v.trim();if(!v)return;sr[k].push(k==="targetTitles"?v:{label:v.length>40?v.slice(0,38)+"...":v,rule:v+(k==="niceToHaves"?"":". Passes when the posting doesn't say")});obRe();var f=document.querySelectorAll(".obadd");f.forEach(function(e){if(e.dataset.k===k)e.focus()})};
+  var adder=function(k,ph){var a=el("input",{class:"obadd","data-k":k,placeholder:ph,onkeydown:function(e){if(e.key==="Enter")addTo(k,a.value)}});return a};
+  var col=function(k,title,cls,ph){return el("div",{class:"obcol "+cls},[el("h3",{},[title,el("span",{text:String(sr[k].length)})]),el("div",{class:"obitems"},sr[k].map(function(x,i){return el("div",{class:"obitem",title:x.rule},[el("span",{text:x.label}),el("button",{class:"x",text:"×",onclick:function(){rm(k,i)}})])})),adder(k,ph)])};
+  st.appendChild(el("div",{class:"obtitles"},[el("p",{class:"oblbl",text:"Go after"})].concat(sr.targetTitles.map(function(t,i){return el("span",{class:"obtt"},[t,el("button",{class:"x",text:"×",onclick:function(){rm("targetTitles",i)}})])})).concat([adder("targetTitles","+ add a title")])));
+  st.appendChild(el("div",{class:"obcols stag"},[col("dealBreakers","Deal-breakers","no","+ add, like: no cold calling"),col("mustHaves","Must have","mh","+ add, like: full-time only"),col("niceToHaves","Nice to have","yes","+ add, like: healthcare")]));
+  var wk=el("select",{class:"obsel",onchange:function(){rq.work=wk.value}},[["remote","Remote only"],["remote_hybrid","Remote or hybrid"],["local","Near me, any setup"],["any","Anywhere"]].map(function(o){return el("option",{value:o[0],text:o[1],selected:rq.work===o[0]||null})}));
+  var city=el("input",{class:"obsel",value:rq.city||"",placeholder:"City",oninput:function(){rq.city=city.value}});
+  var pay=el("input",{class:"obsel",type:"number",step:"1000",value:sr.salaryFloor?String(sr.salaryFloor):"",placeholder:"Any",oninput:function(){sr.salaryFloor=Number(pay.value)||0}});
+  var yrs=el("input",{class:"obsel",type:"number",value:rq.maxYears?String(rq.maxYears):"",placeholder:"Any",oninput:function(){rq.maxYears=Number(yrs.value)||0}});
+  st.appendChild(el("div",{class:"obbasics"},[el("label",{},[el("small",{text:"Where"}),wk]),el("label",{},[el("small",{text:"City"}),city]),el("label",{},[el("small",{text:"Pay floor ($/yr)"}),pay]),el("label",{title:"Jobs asking for much more experience than you have rarely call back"},[el("small",{text:"Max years asked"}),yrs])]));
+  var er=el("p",{class:"err"});st.appendChild(er);
+  st.appendChild(el("div",{class:"obfoot"},[goBtn(s.onboarded?"Save my filter":"Save and finish",function(e){var done=busy(e.currentTarget,"Saving"),first=!S.data.settings.onboarded;
+    api("PUT","/api/r/settings",{search:sr,requirements:{work:rq.work||"any",city:rq.city||"",country:rq.country||"US",travel:!!rq.travel,maxYears:rq.maxYears||0,avoid:rq.avoid||[],notes:rq.notes||""},onboarded:true}).then(function(){done();S.srDraft=null;return load()}).then(function(){if(first){confetti();obGo("done")}else{S.obForce=null;S.obStepNow=null;toast("Saved");S.tab="settings";render()}},function(x){done();er.textContent=x.msg||"Couldn't save."})}),
+    el("button",{class:"oblink",text:"Back",onclick:function(){obGo("interview")}})]))}
 
-function obDone(box,d){
-  box.appendChild(el("h1",{class:"obh",text:"You're set"}));
-  box.appendChild(el("p",{class:"oblede",text:"Here's what happens every time you paste a job:"}));
-  box.appendChild(el("div",{class:"obcards"},[["1","Screen","It checks every rule in your screen and flags any deal-breaker, so you never waste an application."],["2","Callback odds","It judges how likely a recruiter is to reach out, from what the job requires and what your resume shows."],["3","Tailor","It rewords your resume in the posting's language and raises your ATS match, without inventing anything."],["4","Write","It drafts a cover letter in your voice for you to read and send."]].map(function(c){return el("div",{class:"obcard"},[el("span",{class:"obn",text:c[0]}),el("b",{text:c[1]}),el("p",{text:c[2]})])})));
-  if(isFull())box.appendChild(el("p",{class:"hint",text:"On the Full plan, your next stop is Settings: connect Gmail and write your pitch so you can reach out to people at each company."}));
-  box.appendChild(el("div",{class:"acts"},[el("button",{class:"btn go lg",text:"Check my first job",onclick:function(){store("ay-ob-step",null);S.obStepNow=null;S.obForce=null;S.tab="jobs";S.open=null;render();window.scrollTo(0,0)}})]))}
+function obDone(st){
+  st.appendChild(big("You're |all set.|"));st.appendChild(sub("Add a job and we'll tell you whether it's worth applying."));
+  st.appendChild(el("div",{class:"obtiles stag"},[["Screen","Checks your deal-breakers"],["Callback odds","How likely they respond"],["Tailor","Your resume in their language"],["Write","A cover letter in your voice"]].map(function(t,k){return el("div",{class:"obtile"},[el("span",{class:"n",text:String(k+1)}),el("b",{text:t[0]}),el("small",{text:t[1]})])})));
+  st.appendChild(goBtn("Check my first job",function(){store("ay-ob-step",null);S.obStepNow=null;S.obForce=null;S.tab="jobs";S.open=null;render();window.scrollTo(0,0)}))}
 
-// Settings: the job screen at a glance
+// Settings: the job filter at a glance
 function screenSettings(box){var s=S.data.settings,sr=s.search;
-  box.appendChild(el("h2",{},["Job screen",el("span",{class:"hsub",text:sr?"Built "+new Date(sr.at).toLocaleDateString(undefined,{month:"short",day:"numeric"}):"Not built yet"})]));
+  box.appendChild(el("h2",{},["Job filter",el("span",{class:"hsub",text:sr?(sr.dealBreakers||[]).length+" deal-breakers, "+(sr.mustHaves||[]).length+" must-haves, "+(sr.niceToHaves||[]).length+" nice-to-haves":"Not built yet"})]));
   if(sr&&sr.summary)box.appendChild(el("p",{class:"hint",text:sr.summary}));
-  if(sr)box.appendChild(el("p",{class:"hint",text:(sr.targetTitles||[]).length+" target titles · "+(sr.dealBreakers||[]).length+" deal-breakers · "+(sr.mustHaves||[]).length+" must-haves · "+(sr.niceToHaves||[]).length+" nice-to-haves"}));
-  box.appendChild(el("div",{class:"acts"},[sr?el("button",{class:"btn go",text:"Edit my job screen",onclick:function(){S.obForce="screen";S.obStepNow="screen";render();window.scrollTo(0,0)}}):null,
-    el("button",{class:"btn",text:sr?"Redo the interview":"Take the interview",onclick:function(){S.obForce="interview";S.obStepNow="interview";S.ivStarted=false;render();window.scrollTo(0,0)}}),
-    el("button",{class:"btn",text:"See my resume review",onclick:function(){S.obForce="review";S.obStepNow="review";render();window.scrollTo(0,0)}})]))}
+  box.appendChild(el("div",{class:"acts"},[sr?el("button",{class:"btn go",text:"Edit my filter",onclick:function(){S.obForce="screen";S.obStepNow="screen";render()}}):null,
+    el("button",{class:"btn",text:sr?"Redo the interview":"Do the interview",onclick:function(){S.obForce="interview";S.obStepNow="interview";S.ivStarted=false;render()}}),
+    el("button",{class:"btn",text:"See my resume review",onclick:function(){S.obForce="review";S.obStepNow="review";S.fixI=0;render()}})]))}
 
 var TAGS={"r-review":"Resume reviews","r-interview":"Setup interview","r-profile":"Setup interview","r-fit":"Job checks","ats-req":"Job checks","r-tailor":"Tailored resumes","r-cover":"Cover letters","r-personalize":"Personalized messages","r-assist":"Ask Claude","r-import":"Resume import"};
 function creditSettings(box){var c=S.data.credit||{},has=c.loads&&c.loads.length,m=function(v){return "$"+Number(v||0).toFixed(2)};
