@@ -141,6 +141,11 @@ textarea.mono{font:14px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace}
 .red.rmini .redsec.rsort .redbody,.rdrag.redsec .redbody{display:none}.red.rmini .redsec.rsort{padding-bottom:6px}
 .redadd{align-self:flex-start;border:1.5px dashed rgba(18,20,23,.2);background:transparent;border-radius:999px;padding:7px 16px;margin:4px 0 0 36px;font:inherit;font-weight:700;font-size:15px;color:#4b5563;cursor:pointer}.redadd:hover{border-color:#d9541a;color:#c2410c;border-style:solid;background:#fff}.redadd.big{padding:12px 22px;margin:14px 0 0}
 @media (max-width:700px){.redrole{grid-template-columns:1fr;padding-left:0}.redrow.two .redf{flex-wrap:wrap}.redrow.two .redf>.redin.b{flex:1 1 100%}}
+.obqlbl{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#8a8f98}.obqlbl i{width:8px;height:8px;border-radius:50%;background:#9aa0a8}.obq.high .obqlbl i{background:#d9541a}.obq.medium .obqlbl i{background:#e0a030}
+.obqwhy{font-size:15px;color:#6b7280;line-height:1.45;font-weight:400}
+.obqfoot{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.obhelp{border:0;background:#fdeee6;color:#c2410c;font:inherit;font-weight:800;font-size:14px;padding:8px 14px;border-radius:999px;cursor:pointer;transition:.15s}.obhelp:hover{background:#d9541a;color:#fff}.obhelp:disabled{opacity:.6;cursor:wait}
+.obq .obqtip{margin:0;font-size:14px!important;letter-spacing:0!important;line-height:1.4;color:#6b7280;font-weight:400;flex:1;min-width:200px}
+.obflag.auto{background:#f3f1ee;color:#4b5563}
 .obgoal{display:inline-block;margin-left:6px;padding:4px 10px;border-radius:999px;font-size:13px;letter-spacing:.06em;background:#f3f1ee;color:#6b7280}.obgoal.hit{background:#dcfce7;color:#166534}
 .obflag.done{background:#dcfce7;color:#166534}
 .obqs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 26px}.obq{display:flex;flex-direction:column;gap:8px;background:#fff;border:1px solid rgba(18,20,23,.07);border-radius:18px;padding:16px 18px;box-shadow:0 6px 18px rgba(18,20,23,.05);transition:border-color .2s,box-shadow .2s}.obq:focus-within{border-color:#d9541a;box-shadow:0 0 0 4px rgba(217,84,26,.12)}.obq.on{border-color:rgba(22,101,52,.25)}
@@ -496,18 +501,24 @@ function obReview(st,d,s){var r=s.review;
   st.appendChild(el("div",{class:"obhero"},[ring,el("div",{},[el("p",{class:"oblbl"},["Recruiter's take ",up," ",fixedB," ",goal]),el("h1",{class:"obhuge sm",text:r.readsAs}),el("p",{class:"obsub",text:r.verdict})])]));
   setTimeout(function(){var v=ring.querySelector(".val");if(v)v.style.strokeDashoffset=String(C*(1-r.score/100));var t0=performance.now();(function f(t){var p=Math.min(1,(t-t0)/1100);num.textContent=String(Math.round(from+(r.score-from)*(1-Math.pow(1-p,3))));if(p<1)requestAnimationFrame(f)})(t0)},120);
   if((r.strengths||[]).length)st.appendChild(el("div",{class:"obflags stag"},[el("span",{class:"oblbl",text:"What's working"})].concat(r.strengths.map(function(x){return el("span",{class:"obflag",title:x.detail,text:x.title})}))));
-  var ask=(r.missing||[]).length?el("button",{class:"oblink",text:"What recruiters will ask",onclick:function(){sheet("Recruiters will ask about",[el("p",{class:"hint",text:"If any of these are true, mention them in the interview and they'll make it into your resume."}),el("ul",{class:"obol"},r.missing.map(function(m){return el("li",{text:m})}))])}}):null;
   if(r.prior&&(r.prior.fixed||[]).length)st.appendChild(el("div",{class:"obflags stag"},[el("span",{class:"oblbl",text:"Fixed"})].concat(r.prior.fixed.map(function(x){return el("span",{class:"obflag done",text:"✓ "+x})}))));
-  var rebuilt=!!s.resumePrev,fx=r.fixes||[];
-  if(fx.length){st.appendChild(el("div",{class:"obfixhead"},[el("h2",{class:"obh2",text:rebuilt?"Still worth a look":"What a rewrite fixes"}),el("span",{class:"obcount",text:String(fx.length)}),ask]));
-    st.appendChild(el("div",{class:"obfl stag"},fx.map(function(f){return el("div",{class:"obfli "+f.priority},[el("i"),el("div",{},[el("b",{text:f.title}),el("span",{text:f.why})])])})))}
+  var rebuilt=!!s.resumePrev,fx=r.fixes||[],newStyle=fx.some(function(f){return "ask" in f});
   var known={};(s.resumeFacts||[]).forEach(function(f){known[f.q]=f.a});S.factAns=S.factAns||{};
-  var qs=[];fx.forEach(function(f){if(f.ask&&qs.indexOf(f.ask)<0)qs.push(f.ask)});(r.missing||[]).forEach(function(m){if(qs.length<6&&qs.indexOf(m)<0)qs.push(m)});qs=qs.slice(0,6);
-  if(qs.length){st.appendChild(el("div",{class:"obfixhead"},[el("h2",{class:"obh2",text:"Fill the gaps"})]));
-    st.appendChild(el("p",{class:"obfine",style:"margin:-4px 0 14px",text:"These are the facts the fixes need. Answer in a few words and skip anything that doesn't apply. This is what moves your score."}));
-    st.appendChild(el("div",{class:"obqs stag"},qs.map(function(q){var v=S.factAns[q]!=null?S.factAns[q]:(known[q]||""),t=el("textarea",{class:"obqin",rows:"1",placeholder:"Your answer",value:v});
-      var gr=function(){t.style.height="0px";t.style.height=(t.scrollHeight+2)+"px"};t.addEventListener("input",function(){S.factAns[q]=t.value;gr()});setTimeout(gr,0);
-      return el("label",{class:"obq"+(v?" on":"")},[el("b",{text:q}),t])})))}
+  var items=[],seen={},auto=[];
+  fx.forEach(function(f){var q=newStyle?f.ask:f.title;if(!q){auto.push(f.title);return}if(seen[q])return;seen[q]=1;items.push({q:q,label:newStyle?f.title:"",why:f.why,pr:f.priority,showWhy:!newStyle})});
+  (r.missing||[]).forEach(function(m){if(items.length<8&&!seen[m]){seen[m]=1;items.push({q:m,label:"Recruiters will ask",why:"",pr:"low"})}});
+  var qs=items.map(function(it){return it.q});
+  if(items.length){st.appendChild(el("div",{class:"obfixhead"},[el("h2",{class:"obh2",text:"Fill the gaps"}),el("span",{class:"obcount",text:String(items.length)})]));
+    st.appendChild(el("p",{class:"obfine",style:"margin:-4px 0 14px",text:"Answer what you can in a few words. Stuck? Tap Help me answer for a draft you can edit. Skip anything that doesn't apply."}));
+    st.appendChild(el("div",{class:"obqs stag"},items.map(function(it){var q=it.q,v=S.factAns[q]!=null?S.factAns[q]:(known[q]||""),t=el("textarea",{class:"obqin",rows:"1",placeholder:"Your answer",value:v}),tip=el("p",{class:"obqtip"});
+      var card,gr=function(){t.style.height="0px";t.style.height=(t.scrollHeight+2)+"px"};
+      t.addEventListener("input",function(){S.factAns[q]=t.value;card.classList.toggle("on",!!t.value.trim());gr()});setTimeout(gr,0);
+      var help=el("button",{type:"button",class:"obhelp",text:"✦ Help me answer",onclick:function(e){e.preventDefault();if(t.value.trim()&&!confirm("Replace your answer with a draft?"))return;
+        var hb=e.currentTarget;hb.disabled=true;hb.textContent="Drafting...";tip.textContent="";
+        api("POST","/api/r/resume/helpq",{q:q,why:it.why||""}).then(function(x){hb.disabled=false;hb.textContent="✦ Try another draft";t.value=x.draft||"";S.factAns[q]=t.value;card.classList.add("on");gr();tip.textContent=x.tip||"";
+          var m=t.value.indexOf("[");t.focus();if(m>=0){var n=t.value.indexOf("]",m);t.setSelectionRange(m,n>m?n+1:m)}},function(x){hb.disabled=false;hb.textContent="✦ Help me answer";tip.textContent=x.msg||"Couldn't draft one. Try again."})}});
+      card=el("label",{class:"obq "+(it.pr||"")+(v?" on":"")},[it.label?el("span",{class:"obqlbl"},[el("i"),it.label]):null,el("b",{text:q}),it.showWhy&&it.why?el("span",{class:"obqwhy",text:it.why}):null,t,el("div",{class:"obqfoot"},[help,tip])]);return card})))}
+  if(auto.length)st.appendChild(el("div",{class:"obflags stag"},[el("span",{class:"oblbl",text:"The rewrite also handles"})].concat(auto.map(function(x){return el("span",{class:"obflag auto",text:x})}))));
   var answers=function(){return qs.map(function(q){var a=S.factAns[q]!=null?S.factAns[q]:(known[q]||"");return {q:q,a:String(a).trim()}}).filter(function(x){return x.a})};
   var er=el("p",{class:"err"}),slot=el("div");
   var build=function(e){er.textContent="";var b=e&&e.currentTarget;if(b)b.disabled=true;slot.textContent="";slot.appendChild(loader(["Rewriting your bullets...","Applying the recruiter's fixes...","Sharpening your headline...","Checking every fact against your original..."]));
