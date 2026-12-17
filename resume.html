@@ -505,7 +505,7 @@ function obReview(st,d,s){var r=s.review;
   var rebuilt=!!s.resumePrev,fx=r.fixes||[],newStyle=fx.some(function(f){return "ask" in f});
   var known={};(s.resumeFacts||[]).forEach(function(f){known[f.q]=f.a});S.factAns=S.factAns||{};
   var items=[],seen={},auto=[];
-  fx.forEach(function(f){var q=newStyle?f.ask:f.title;if(!q){auto.push(f.title);return}if(seen[q])return;seen[q]=1;items.push({q:q,label:newStyle?f.title:"",why:f.why,pr:f.priority,showWhy:!newStyle})});
+  fx.forEach(function(f){var q=newStyle?f.ask:"";if(!q){auto.push(f.title);return}if(seen[q])return;seen[q]=1;items.push({q:q,label:newStyle?f.title:"",why:f.why,pr:f.priority,showWhy:!newStyle})});
   (r.missing||[]).forEach(function(m){if(items.length<8&&!seen[m]){seen[m]=1;items.push({q:m,label:"Recruiters will ask",why:"",pr:"low"})}});
   var qs=items.map(function(it){return it.q});
   if(items.length){st.appendChild(el("div",{class:"obfixhead"},[el("h2",{class:"obh2",text:"Fill the gaps"}),el("span",{class:"obcount",text:String(items.length)})]));
