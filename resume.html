@@ -54,7 +54,8 @@ textarea.mono{font:14px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace}
 @keyframes blob{to{transform:translate(4%,3%) scale(1.06)}}
 .obx>*{position:relative;z-index:1}
 .obtop{display:flex;align-items:center;gap:22px;padding:18px clamp(20px,5vw,72px)}.obbrand{color:#121417;font-size:20px}
-.obbars{flex:1;display:flex;gap:6px;max-width:700px}.obbars i{flex:1;height:5px;border-radius:9px;background:rgba(18,20,23,.09);position:relative;overflow:hidden}.obbars i.done::after,.obbars i.on::after{content:"";position:absolute;inset:0;background:var(--c1);transform-origin:left}.obbars i.on::after{animation:fill .9s ease both}@keyframes fill{from{transform:scaleX(0)}}
+.obbars{flex:1;display:flex;gap:6px;max-width:700px}.obbars i{flex:1;height:5px;padding:8px 0;background:rgba(18,20,23,.09) content-box;border-radius:9px;position:relative;overflow:hidden}.obbars i.done{cursor:pointer}.obbars i.done:hover::after{opacity:.7}.obbars i.done::after,.obbars i.on::after{content:"";position:absolute;inset:8px 0;border-radius:9px;background:var(--c1);transform-origin:left}.obbars i.on::after{animation:fill .9s ease both}@keyframes fill{from{transform:scaleX(0)}}
+.obback{border:0;background:#fff;color:#121417;font-weight:800;cursor:pointer;font-size:14.5px;padding:8px 16px;border-radius:999px;box-shadow:0 2px 8px rgba(18,20,23,.08)}.obback:hover{background:#121417;color:#fff}
 .obclose{border:0;background:rgba(18,20,23,.05);color:#121417;font-weight:700;cursor:pointer;font-size:14px;padding:8px 14px;border-radius:999px;margin-left:auto}.obclose:hover{background:rgba(18,20,23,.1)}
 .obstage{width:min(1500px,100%);margin:0 auto;padding:clamp(20px,6vh,80px) clamp(20px,5vw,72px) 110px;animation:obIn .5s cubic-bezier(.2,.9,.25,1)}.obstage.tap{cursor:pointer;min-height:75vh;display:flex;flex-direction:column;justify-content:center}
 @keyframes obIn{from{opacity:0;transform:translateY(26px) scale(.98)}}
@@ -357,11 +358,13 @@ var MIC='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="cur
 function obStep(){if(S.obForce)return S.obForce;var k=read("ay-ob-step");return k&&OB_STEPS.concat([["done"]]).some(function(x){return x[0]===k})?k:"welcome"}
 function obGo(step){S.obForce=null;store("ay-ob-step",step);S.obStepNow=step;S.obW=0;S.fixI=0;render();var x=document.querySelector(".obx");if(x)x.scrollTop=0}
 function obRe(){var o=document.querySelector(".obx"),y=o?o.scrollTop:0;S.obStill=true;render();S.obStill=false;o=document.querySelector(".obx");if(o)o.scrollTop=y}
+function obBack(){var step=S.obStepNow||obStep();if(step==="welcome"){S.obW=Math.max(0,(S.obW||0)-1);clearTimeout(S.obT);render();return}var i=OB_STEPS.findIndex(function(x){return x[0]===step});var prev=step==="done"?"screen":i>0?OB_STEPS[i-1][0]:"welcome";obGo(prev);if(prev==="welcome"){S.obW=2;render()}}
 function obLeave(){S.obSkip=true;S.obForce=null;S.obStepNow=null;clearTimeout(S.obT);render()}
 function onboardView(){var d=S.data,s=d.settings,step=S.obStepNow||obStep(),i=OB_STEPS.findIndex(function(x){return x[0]===step});clearTimeout(S.obT);
   var x=el("div",{class:"obx"});
   x.appendChild(el("div",{class:"obtop"},[el("div",{class:"brand obbrand"},["Apply Y",el("img",{src:"mark.svg",alt:"o"}),"urself"]),
-    el("div",{class:"obbars"},OB_STEPS.map(function(t,k){return el("i",{class:step==="done"||k<i?"done":k===i?"on":""})})),
+    (step==="welcome"&&!S.obW)?null:el("button",{class:"obback",text:"← Back",onclick:obBack}),
+    el("div",{class:"obbars"},OB_STEPS.map(function(t,k){var past=step==="done"||k<i;return el("i",{class:past?"done":k===i?"on":"",title:past?t[1]:null,onclick:past?function(){obGo(t[0]);if(t[0]==="welcome"){S.obW=2;render()}}:null})})),
     step==="done"?null:el("button",{class:"obclose",text:"Skip for now",onclick:obLeave})]));
   var st=el("div",{class:"obstage"+(S.obStill?" still":"")});x.appendChild(st);
   ({welcome:obWelcome,key:obKey,resume:obResume,review:obReview,interview:obInterview,screen:obScreen,done:obDone}[step]||obWelcome)(st,d,s);
