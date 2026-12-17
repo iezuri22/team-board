@@ -102,6 +102,8 @@ textarea.mono{font:14px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace}
 .obph{display:flex;justify-content:space-between;align-items:center;margin:0 0 14px}.obph b{font-size:26px;letter-spacing:-.03em}.obph .x{border:0;background:#f3f1ee;width:38px;height:38px;border-radius:50%;font-size:22px;cursor:pointer;opacity:1}
 .obpanel .obgo{margin-top:14px}.obol{padding-left:24px;margin:0;font-size:18px;line-height:1.5}.obol li{margin:0 0 12px}.obol a{color:#d9541a;font-weight:700}.obqa{padding:12px 0;border-bottom:1px solid #eee}.obqa small{color:#6b7280;font-size:14.5px}.obqa p{margin:4px 0 0;font-weight:600}
 .obstage.still,.still .stag>*,.still .obq,.still .obhuge{animation:none}
+.obpanel.wide{width:min(900px,100%)}.obexp{margin-top:12px;align-items:flex-end}.obexp label{flex:1;min-width:200px}.obexp small{display:block;font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:#6b7280;margin:0 0 6px}.obexp .obbig{width:100%}.obcell>.obfine{display:block;margin:10px 0 4px}
+.kg{display:flex;flex-direction:column;gap:22px}.kgs{display:grid;grid-template-columns:38px 1fr;gap:14px}.kgn{width:34px;height:34px;border-radius:50%;background:#d9541a;color:#fff;font-weight:900;display:grid;place-items:center}.kgs p{margin:4px 0 10px;font-size:17.5px;line-height:1.45}.kgs a{color:#d9541a;font-weight:700}.kgs img{display:block;width:100%;max-width:760px;border-radius:14px;border:1px solid #eee;box-shadow:0 6px 18px rgba(0,0,0,.08)}
 .confetti{position:fixed;inset:0;z-index:70;pointer-events:none}
 @media (max-width:900px){.obtiles{grid-template-columns:1fr 1fr}.obcols{grid-template-columns:1fr}.obbasics{grid-template-columns:1fr 1fr}.obgrid2{grid-template-columns:1fr}.obdiff{grid-template-columns:1fr}.obhero{grid-template-columns:1fr}.obbars{display:none}}
 .cbk{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin:10px 0 0;font-size:16px}.cbk .lv{font-weight:800}.cbk .lv.high{color:var(--green)}.cbk .lv.medium{color:var(--amber)}.cbk .lv.low{color:var(--red)}.cbk .w{color:var(--muted)}
@@ -246,6 +248,9 @@ function render(){var A=$("app");A.textContent="";
   var tn=d.settings.teamNote;if(!own&&tn&&read("ay-tn")!==tn.at)A.appendChild(el("div",{class:"banner"},[el("b",{text:"From "+d.ws.name.split(" ")[0]+": "}),tn.text,el("div",{class:"acts"},[el("button",{class:"btn sm",text:"Got it",onclick:function(){store("ay-tn",tn.at);render()}})])]));
   if(cr.out)A.appendChild(el("div",{class:"banner bad"},own?["Your Anthropic credit ran out, so the AI features are stopped. ",el("a",{href:"https://console.anthropic.com/settings/billing",target:"_blank",rel:"noopener",text:"Add credit at Anthropic"}),", then enter the amount in ",el("button",{class:"linkish",text:"Settings",onclick:function(){S.tab="settings";S.open=null;render()}}),"."]:["The AI features are stopped because "+d.ws.name.split(" ")[0]+"'s Anthropic credit ran out. Let them know."]));
   else if(cr.low)A.appendChild(el("div",{class:"banner warn"},own?["Your Anthropic credit is running low: about $"+(cr.left||0).toFixed(2)+" left. ",el("a",{href:"https://console.anthropic.com/settings/billing",target:"_blank",rel:"noopener",text:"Add credit"}),", then enter the amount in ",el("button",{class:"linkish",text:"Settings",onclick:function(){S.tab="settings";S.open=null;render()}}),"."]:[d.ws.name.split(" ")[0]+"'s Anthropic credit is running low, so the AI features may stop soon. Let them know."]));
+  var kd=own&&d.ws.hasKey?keyDays(d.settings.keyExpires):null,goS=function(){S.tab="settings";S.open=null;render()};
+  if(kd!=null&&kd<0)A.appendChild(el("div",{class:"banner"},["Your Claude key expired on "+fmtDay(d.settings.keyExpires)+". Make a new one and add it in ",el("button",{class:"linkish",text:"Settings",onclick:goS}),"."]));
+  else if(kd!=null&&kd<=14)A.appendChild(el("div",{class:"banner warn"},["Your Claude key expires "+(kd===0?"today":kd===1?"tomorrow":"in "+kd+" days, on "+fmtDay(d.settings.keyExpires))+". Make a new one and add it in ",el("button",{class:"linkish",text:"Settings",onclick:goS}),"."]));
   if(own&&full&&d.gmail&&d.gmail.broken)A.appendChild(el("div",{class:"banner bad"},["Google signed Apply Yourself out of "+d.gmail.email+". Scheduled emails are paused and the inbox isn't being read. ",el("button",{class:"linkish",text:"Reconnect Gmail",onclick:gmailConnect})]));
   var need=[[d.ws.hasKey,"Add your Claude API key","settings"],[!!(cr.loads&&cr.loads.length),"Enter the credit you put in Anthropic","settings"],[(d.settings.resume||"").length>300,"Add your resume","resume"],[!!(d.settings.requirements||{}).saved,"Set your job requirements","settings"]];
   if(full)need.push([!!d.gmail,"Connect Gmail","settings"],[!!(d.settings.pitch||"").trim(),"Write your pitch","settings"]);
@@ -373,8 +378,8 @@ function big(t,hl){var h=el("h1",{class:"obhuge"});String(t).split("|").forEach(
 function sub(t){return el("p",{class:"obsub",text:t})}
 function stepLbl(n){return el("p",{class:"oblbl",text:"Step "+n+" of 5"})}
 function goBtn(t,fn,dis){return el("button",{class:"obgo",text:t,disabled:dis||null,onclick:fn})}
-function sheet(title,kids){var bg=el("div",{class:"obsheet",onclick:function(e){if(e.target===bg)bg.remove()}});
-  bg.appendChild(el("div",{class:"obpanel"},[el("div",{class:"obph"},[el("b",{text:title}),el("button",{class:"x",text:"×",title:"Close",onclick:function(){bg.remove()}})])].concat(kids)));document.body.appendChild(bg);return bg}
+function sheet(title,kids,wide){var bg=el("div",{class:"obsheet",onclick:function(e){if(e.target===bg)bg.remove()}});
+  bg.appendChild(el("div",{class:"obpanel"+(wide?" wide":"")},[el("div",{class:"obph"},[el("b",{text:title}),el("button",{class:"x",text:"×",title:"Close",onclick:function(){bg.remove()}})])].concat(kids)));document.body.appendChild(bg);return bg}
 function confetti(){var c=el("canvas",{class:"confetti"});document.body.appendChild(c);var W=c.width=innerWidth,H=c.height=innerHeight,g=c.getContext("2d"),cols=["#d9541a","#f2a33a","#121417","#1d7f55","#f6c9b3"],P=[];
   for(var k=0;k<140;k++)P.push({x:W/2+(Math.random()-.5)*200,y:H*.35,vx:(Math.random()-.5)*16,vy:-Math.random()*16-4,r:Math.random()*Math.PI,s:6+Math.random()*7,c:cols[k%cols.length]});
   var t0=performance.now();(function f(t){g.clearRect(0,0,W,H);P.forEach(function(p){p.vy+=.45;p.x+=p.vx;p.y+=p.vy;p.r+=.2;g.save();g.translate(p.x,p.y);g.rotate(p.r);g.fillStyle=p.c;g.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);g.restore()});if(t-t0<1800)requestAnimationFrame(f);else c.remove()})(t0)}
@@ -387,17 +392,27 @@ function obWelcome(st,d){var w=S.obW||0,next=function(){if(w<2){S.obW=w+1;render
   st.appendChild(el("div",{class:"obtiles stag"},[["Connect Claude","Runs on your own account"],["Upload your resume","Get a recruiter's review"],["Quick interview","Tell us what you're looking for"],["Your job filter","Skip the poor fits"]].map(function(t,k){return el("div",{class:"obtile"},[el("span",{class:"n",text:String(k+1)}),el("b",{text:t[0]}),el("small",{text:t[1]})])})));
   st.appendChild(goBtn("Let's go",function(){var c=d.credit||{};obGo(d.ws.hasKey&&c.loads&&c.loads.length?"resume":"key")}))}
 
-function obKey(st,d){var c=d.credit||{},hasC=!!(c.loads&&c.loads.length),ready=d.ws.hasKey&&hasC;
+function sixMonths(){var t=new Date();t.setMonth(t.getMonth()+6);return t.toISOString().slice(0,10)}
+function fmtDay(x){return new Date(x+"T12:00:00").toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"})}
+function keyDays(x){if(!x)return null;var t=new Date();t=new Date(t.getFullYear(),t.getMonth(),t.getDate());var p=x.split("-");return Math.round((new Date(+p[0],p[1]-1,+p[2])-t)/864e5)}
+function keyGuide(){var A="https://console.anthropic.com",L=function(u,t){return "<a href='"+A+u+"' target='_blank' rel='noopener'>"+t+"</a>"};
+  var steps=[["Sign in at "+L("","console.anthropic.com")+". New here? Create a free account.",null],
+    ["On the dashboard, click <b>Get API key</b> at the top right.","ay-key-1.jpg"],
+    ["Choose <b>Somewhere else</b>.","ay-key-2.jpg"],
+    ["Name it <b>Apply Yourself</b>. Under <b>Expires</b>, pick <b>Custom</b> and choose a date <b>6 months from today</b>. Click <b>Create key</b>, then copy it right away. Anthropic only shows it once.","ay-key-3.jpg"],
+    ["Back on the dashboard, click <b>Add funds</b> and add $10. That covers about 50 jobs.","ay-key-4.jpg"],
+    ["Come back here, paste the key, and enter the expiry date you picked. We'll remind you before it runs out.",null]];
+  sheet("Get your Claude key",[el("div",{class:"kg"},steps.map(function(x,i){return el("div",{class:"kgs"},[el("span",{class:"kgn",text:String(i+1)}),el("div",{},[el("p",{html:x[0]}),x[1]?el("img",{src:x[1],alt:"Step "+(i+1)+" in the Claude Console",loading:"lazy"}):null])])})),
+    el("a",{class:"obgo",href:A,target:"_blank",rel:"noopener",text:"Open the Claude Console"})],true)}
+function obKey(st,d){var s=d.settings,c=d.credit||{},hasC=!!(c.loads&&c.loads.length),ready=d.ws.hasKey&&hasC;
   st.appendChild(stepLbl(1));st.appendChild(big("Connect |Claude.|"));st.appendChild(sub("Apply Yourself runs on your own Claude account. A typical job costs about 20 cents."));
-  var how=el("button",{class:"oblink",text:"How do I get a key?",onclick:function(){sheet("Get your Claude key",[el("ol",{class:"obol"},[
-    el("li",{html:"Sign in at <a href='https://console.anthropic.com' target='_blank' rel='noopener'>console.anthropic.com</a>"}),
-    el("li",{html:"<a href='https://console.anthropic.com/settings/billing' target='_blank' rel='noopener'>Billing</a>: add $10. That's about 50 jobs."}),
-    el("li",{html:"<a href='https://console.anthropic.com/settings/limits' target='_blank' rel='noopener'>Limits</a>: set a monthly cap so there are no surprises"}),
-    el("li",{html:"<a href='https://console.anthropic.com/settings/keys' target='_blank' rel='noopener'>API keys</a>: Create key, copy it"})]),
-    el("a",{class:"obgo",href:"https://console.anthropic.com/settings/keys",target:"_blank",rel:"noopener",text:"Open Anthropic"})])}});
-  var k=el("input",{class:"obbig",type:"password",placeholder:d.ws.hasKey?"Connected. Paste a new key to replace it":"Paste your key: sk-ant-...",autocomplete:"off"}),er=el("p",{class:"err"});
+  var how=el("button",{class:"oblink",text:"Show me how, with screenshots",onclick:keyGuide});
+  var k=el("input",{class:"obbig",type:"password",placeholder:d.ws.hasKey?"Connected. Paste a new key to replace it":"Paste your key: sk-ant-...",autocomplete:"off"}),er=el("p",{class:"err"}),ex=el("input",{class:"obbig",type:"date",value:s.keyExpires||sixMonths()});
   st.appendChild(el("div",{class:"obgrid2 stag"},[
-    el("div",{class:"obcell"+(d.ws.hasKey?" yes":"")},[el("span",{class:"obnum",text:d.ws.hasKey?"✓":"1"}),el("b",{text:d.ws.hasKey?"Key connected":"Your Claude key"}),el("div",{class:"obrow"},[k,el("button",{class:"obgo sm",text:d.ws.hasKey?"Replace":"Connect",onclick:function(e){er.textContent="";var done=busy(e.currentTarget,"Checking");api("PUT","/api/r/key",{key:k.value.trim()}).then(function(){done();confetti();load()},function(x){done();er.textContent=x.msg||"That key didn't work."})}})]),how,er]),
+    el("div",{class:"obcell"+(d.ws.hasKey?" yes":"")},[el("span",{class:"obnum",text:d.ws.hasKey?"✓":"1"}),el("b",{text:d.ws.hasKey?"Key connected"+(s.keyExpires?", expires "+fmtDay(s.keyExpires):""):"Your Claude key"}),
+      el("div",{class:"obrow"},[k]),
+      el("div",{class:"obrow obexp"},[el("label",{},[el("small",{text:"Expires on"}),ex]),el("button",{class:"obgo sm",text:d.ws.hasKey?"Save":"Connect",onclick:function(e){er.textContent="";var nk=k.value.trim();if(!nk&&!d.ws.hasKey){er.textContent="Paste your key first.";return}if(!ex.value){er.textContent="Enter the date your key expires.";return}var done=busy(e.currentTarget,nk?"Checking":"Saving");api("PUT","/api/r/key",nk?{key:nk,expires:ex.value}:{expires:ex.value}).then(function(){done();if(nk&&!d.ws.hasKey)confetti();else toast("Saved");load()},function(x){done();er.textContent=x.msg||"That key didn't work."})}})]),
+      el("small",{class:"obfine",text:"Use the expiry date you picked at Anthropic. We'll remind you 2 weeks before it runs out."}),how,er]),
     el("div",{class:"obcell"+(hasC?" yes":"")},[el("span",{class:"obnum",text:hasC?"✓":"2"}),el("b",{text:hasC?"Tracking $"+Number(c.loaded).toFixed(2):"How much credit did you add?"}),
       (function(){var a=el("input",{class:"obbig",type:"number",min:"1",placeholder:"10",value:hasC?String(c.loaded):null});return el("div",{class:"obrow"},[el("span",{class:"obdollar",text:"$"}),a,el("button",{class:"obgo sm",text:hasC?"Update":"Save",onclick:function(){if(!(Number(a.value)>0))return toast("Enter a dollar amount, like 10");api("PUT","/api/r/credit",{set:Number(a.value)}).then(function(x){S.data.credit=x.credit;render()},fail)}})])})(),
       el("small",{class:"obfine",text:"We count what we spend and warn you before you run low."})])]));
@@ -522,11 +537,13 @@ function creditSettings(box){var c=S.data.credit||{},has=c.loads&&c.loads.length
 function settingsView(){var d=S.data,s=d.settings,box=el("div"),p=s.profile||{},r=s.requirements||{};
   box.appendChild(el("h1",{text:"Settings"}));
   // key
-  box.appendChild(el("h2",{},["Claude API key",el("span",{class:"hsub",text:d.ws.hasKey?"Connected, ending "+(d.ws.keyLast4||"••••"):"Not added yet"})]));
+  box.appendChild(el("h2",{},["Claude API key",el("span",{class:"hsub",text:d.ws.hasKey?"Connected, ending "+(d.ws.keyLast4||"••••")+(d.settings.keyExpires?", expires "+fmtDay(d.settings.keyExpires):""):"Not added yet"})]));
   var k=el("input",{class:"in",type:"password",placeholder:d.ws.hasKey?"Paste a new key to replace it":"sk-ant-...",autocomplete:"off"});
   box.appendChild(el("p",{class:"hint",html:"Everything runs on your own Anthropic account, so you pay Anthropic directly for what you use. Create a key at <a href='https://console.anthropic.com/settings/keys' target='_blank' rel='noopener'>console.anthropic.com</a>. It's stored encrypted and never shown again. There's a limit of "+d.usage.cap+" AI actions a day to protect you from surprise costs; you've used "+d.usage.today+" today."}));
+  var kx=el("input",{class:"in",type:"date",style:"max-width:220px",value:d.settings.keyExpires||(d.ws.hasKey?"":sixMonths())});
   box.appendChild(el("div",{style:"height:8px"}));box.appendChild(k);
-  box.appendChild(el("div",{class:"acts"},[el("button",{class:"btn go",text:"Save key",onclick:function(e){var done=busy(e.currentTarget,"Checking the key");api("PUT","/api/r/key",{key:k.value.trim()}).then(function(){done();toast("Key saved");load()},function(er){done();fail(er)})}})]));
+  box.appendChild(el("label",{class:"hint",style:"display:block;margin:10px 0 4px"},["Expires on (the date you picked at Anthropic)"]));box.appendChild(kx);
+  box.appendChild(el("div",{class:"acts"},[el("button",{class:"btn go",text:"Save",onclick:function(e){var nk=k.value.trim();if(!nk&&!d.ws.hasKey)return toast("Paste your key first");var done=busy(e.currentTarget,nk?"Checking the key":"Saving");api("PUT","/api/r/key",nk?{key:nk,expires:kx.value||null}:{expires:kx.value||null}).then(function(){done();toast("Saved");load()},function(er){done();fail(er)})}}),el("button",{class:"btn",text:"How to make a key",onclick:keyGuide})]));
   creditSettings(box);
   if(isFull())fullSettings(box);
   // requirements
